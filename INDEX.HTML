@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Celebration of Love | Royal Wedding Invitation</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Upgraded Royal Luxury Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ruby: {
+                            950: '#1c060c',
+                            900: '#320a16',
+                            800: '#4e1123',
+                            700: '#6e1932',
+                        },
+                        gold: {
+                            100: '#fbf6e9',
+                            200: '#f3e5c0',
+                            300: '#e5ca87',
+                            400: '#d4af37',
+                            500: '#b89028',
+                            600: '#926f1a',
+                        },
+                        ivory: {
+                            50: '#fdfbf7',
+                            100: '#f7f3ea',
+                            200: '#ede5d5',
+                        }
+                    },
+                    fontFamily: {
+                        royal: ['"Cinzel Decorative"', 'Cinzel', 'serif'],
+                        display: ['"Playfair Display"', 'Cinzel', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .luxury-pattern {
+            background-color: #1c060c;
+            background-image: radial-gradient(circle at 50% 30%, rgba(110, 25, 50, 0.55) 0%, rgba(28, 6, 12, 0.98) 75%),
+                              url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4H6zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .gold-shimmer {
+            background: linear-gradient(120deg, #f3e5c0 0%, #d4af37 30%, #fff7d6 50%, #b89028 75%, #f3e5c0 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: royalTextShine 5s linear infinite;
+        }
+
+        @keyframes royalTextShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        .arch-frame {
+            border-radius: 220px 220px 16px 16px;
+        }
+
+        .tab-active {
+            background-color: #320a16;
+            color: #f3e5c0;
+            border-color: #d4af37;
+        }
+
+        .prog-tab-active {
+            background-color: #d4af37;
+            color: #1c060c;
+            border-color: #d4af37;
+            font-weight: 700;
+        }
+
+        .event-card-selected {
+            box-shadow: 0 0 0 2px #d4af37, 0 20px 45px rgba(50, 10, 22, 0.16);
+        }
+
+        /* 3D Royal Opening Door Curtain */
+        #opening-curtain {
+            perspective: 1800px;
+        }
+
+        .door-panel {
+            transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.4s ease;
+            backface-visibility: hidden;
+            background-color: #1c060c;
+            background-image: radial-gradient(circle at center, rgba(110, 25, 50, 0.45) 0%, rgba(20, 4, 9, 0.98) 90%),
+                              url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 0L48 24L24 48L0 24z' fill='none' stroke='%23d4af37' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E");
+        }
+
+        .door-left {
+            transform-origin: left center;
+        }
+
+        .door-right {
+            transform-origin: right center;
+        }
+
+        #opening-curtain.is-open .door-left {
+            transform: rotateY(-105deg);
+        }
+
+        #opening-curtain.is-open .door-right {
+            transform: rotateY(105deg);
+        }
+
+        #opening-curtain.is-open .seal-container {
+            opacity: 0;
+            transform: scale(0.85);
+            pointer-events: none;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55), 0 15px 40px rgba(0,0,0,0.8); }
+            50% { box-shadow: 0 0 0 16px rgba(212, 175, 55, 0), 0 15px 40px rgba(0,0,0,0.8); }
+        }
+
+        .wax-seal-btn {
+            animation: pulseGlow 2.6s infinite;
+            touch-action: manipulation;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .float-slow {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+
+        .scroll-bounce {
+            animation: bounceDown 1.6s ease-in-out infinite;
+        }
+
+        /* ------------------------------------------------------------ */
+        /* UNIVERSAL ROYAL CELEBRATION CANVAS (STARTS AFTER OPEN)        */
+        /* ------------------------------------------------------------ */
+        #luxury-canvas {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 250;
+        }
+
+        /* Luxury Gold Foil Sheen Sweep on Hero & Invitation Card */
+        .luxury-sheen {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .luxury-sheen::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 45%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(243, 229, 192, 0.16) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(24deg);
+            pointer-events: none;
+            animation: foilSweep 7.5s ease-in-out infinite;
+        }
+
+        @keyframes foilSweep {
+            0%, 45% { left: -75%; }
+            85%, 100% { left: 145%; }
+        }
+
+        /* Cinematic Luxury Scroll Reveal */
+        .lux-reveal {
+            opacity: 0;
+            transform: translateY(28px) scale(0.985);
+            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .lux-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        @media screen and (max-width: 600px) {
+            .lux-reveal {
+                transform: translateY(14px) scale(0.992);
+                transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                            transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .lux-reveal.is-visible {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .music-playing-dot {
+            animation: musicPulse 1.2s ease-in-out infinite;
+        }
+
+        /* ------------------------------------------------------------ */
+        /* RESPONSIVE MEDIA QUERIES FOR ALL SCREEN SIZES                */
+        /* ------------------------------------------------------------ */
+        /* Extra Small Phones (<= 380px) */
+        /* Mobile-la Scroll Down Button Kuttiya Maatha */
+@media only screen and (max-width: 600px) {
+    #scrollDownBar {
+        bottom: 10px !important;
+        padding: 4px 10px !important;
+        font-size: 9px !important;
+        line-height: 1 !important;
+        letter-spacing: 0.1em !important;
+        transform: translateX(-50%) scale(0.75) !important;
+        transform-origin: bottom center !important;
+    }
+}
+
+
+        /* Extra Small Phones (<= 380px) */
+        @media screen and (max-width: 380px) {
+            .arch-frame {
+                border-radius: 105px 105px 10px 10px !important;
+            }
+            .hero-inner-pad {
+                padding: 2.75rem 0.5rem !important;
+            }
+            .curtain-couple-title {
+                font-size: 1.18rem !important;
+                letter-spacing: 0.02em !important;
+            }
+            .couple-title {
+                font-size: 1.22rem !important;
+                line-height: 1.25 !important;
+                letter-spacing: 0.02em !important;
+            }
+            .wax-seal-btn {
+                width: 132px !important;
+                height: 132px !important;
+            }
+            .countdown-num {
+                font-size: 1.75rem !important;
+            }
+            .prog-header-row {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 0.35rem !important;
+            }
+        }
+
+        /* Standard Mobile Phones (<= 480px) */
+        @media screen and (max-width: 480px) {
+            .arch-frame {
+                border-radius: 130px 130px 12px 12px;
+            }
+            .hero-inner-pad {
+                padding: 3.25rem 0.75rem !important;
+            }
+            .couple-title {
+                font-size: 1.42rem !important;
+                line-height: 1.25 !important;
+                letter-spacing: 0.03em !important;
+                width: 100%;
+                text-align: center;
+            }
+            .couple-title span {
+                display: block;
+                width: 100%;
+                text-align: center;
+                white-space: nowrap;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .wax-seal-btn {
+                width: 144px !important;
+                height: 144px !important;
+            }
+            .countdown-card {
+                padding: 1.25rem 0.75rem !important;
+            }
+            .countdown-num {
+                font-size: 2rem !important;
+            }
+            .invitation-box {
+                padding: 2.5rem 1.25rem !important;
+            }
+            .rsvp-box {
+                padding: 1.75rem 1.25rem !important;
+            }
+            .prog-card {
+                padding: 1.15rem !important;
+            }
+            .cd-switch-btn {
+                width: 100%;
+                max-width: 310px;
+            }
+        }
+
+        /* Tablets & Small Laptops (<= 768px) */
+        @media screen and (max-width: 768px) {
+            .arch-frame {
+                border-radius: 160px 160px 14px 14px;
+            }
+            .section-spacing {
+                padding-top: 4.5rem !important;
+                padding-bottom: 4.5rem !important;
+            }
+            .event-tab,
+            .prog-tab {
+                padding: 0.55rem 0.85rem !important;
+                font-size: 9px !important;
+            }
+            .events-grid {
+                grid-template-columns: 1fr !important;
+                max-width: 480px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        /* Medium Tablets & Landscape iPads (769px - 1024px) */
+        @media screen and (min-width: 769px) and (max-width: 1024px) {
+            .events-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 1.5rem !important;
+            }
+            .couple-title {
+                font-size: 3.1rem !important;
+            }
+            .arch-frame {
+                border-radius: 190px 190px 16px 16px;
+            }
+        }
+
+        /* Large Desktop Screens (>= 1280px) */
+        @media screen and (min-width: 1280px) {
+            .arch-frame {
+                border-radius: 260px 260px 20px 20px;
+            }
+            .hero-container {
+                max-width: 58rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-ivory-50 text-ruby-950 font-sans antialiased selection:bg-gold-400 selection:text-ruby-950 overflow-hidden">
+
+    <!-- ROYAL CELEBRATION CANVAS (SHOWN ONLY AFTER OPENING INVITATION) -->
+    <canvas id="luxury-canvas" aria-hidden="true"></canvas>
+
+    <!-- ROYAL OPENING CURTAIN / DOORS OVERLAY -->
+    <div id="opening-curtain" class="fixed inset-0 z-[100] flex overflow-hidden">
+        <!-- Left Palace Door -->
+        <div class="door-panel door-left w-1/2 h-full relative flex items-center justify-end pointer-events-none">
+            <div class="absolute inset-3 sm:inset-8 border border-gold-400/25 pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-[1.5px] h-[8%] sm:h-[14%] bg-gold-400/60 pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-[1.5px] h-[8%] sm:h-[14%] bg-gold-400/60 pointer-events-none"></div>
+        </div>
+
+        <!-- Right Palace Door -->
+        <div class="door-panel door-right w-1/2 h-full relative flex items-center justify-start pointer-events-none">
+            <div class="absolute inset-3 sm:inset-8 border border-gold-400/25 pointer-events-none"></div>
+            <div class="absolute top-0 left-0 w-[1.5px] h-[8%] sm:h-[14%] bg-gold-400/60 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-[1.5px] h-[8%] sm:h-[14%] bg-gold-400/60 pointer-events-none"></div>
+        </div>
+
+        <!-- Center Royal Crest & Open Button -->
+        <div class="seal-container absolute inset-0 flex flex-col items-center justify-center px-5 py-8 text-center transition-all duration-700 z-10 overflow-y-auto">
+            <div class="mb-7 sm:mb-8 float-slow">
+                <p class="text-xs sm:text-sm tracking-[0.3em] uppercase text-gold-300 font-medium mb-3">
+                    Wedding Invitation
+                </p>
+                <h2 class="curtain-couple-title font-royal text-[1.4rem] leading-snug sm:text-4xl gold-shimmer tracking-wide font-bold px-1 text-center">
+                    <span class="block">VIGNESHWARAN M</span>
+                    <span class="font-serif italic block text-xl sm:text-3xl text-gold-200 my-1">&amp;</span>
+                    <span class="block">UMABHARATHI V</span>
+                </h2>
+            </div>
+
+            <!-- Interactive Royal Wax Seal Button -->
+            <button type="button" onclick="openInvitation()" aria-label="Open Invitation" class="wax-seal-btn group relative w-36 h-36 sm:w-44 sm:h-44 my-3 rounded-full bg-gradient-to-br from-ruby-800 via-ruby-950 to-ruby-900 border-2 border-gold-400 flex flex-col items-center justify-center cursor-pointer transition-transform duration-500 hover:scale-105 shrink-0">
+                <span class="absolute inset-2.5 rounded-full border border-gold-300/45 group-hover:rotate-45 transition-transform duration-1000 pointer-events-none"></span>
+                <span class="text-gold-300 text-2xl sm:text-3xl mb-1 pointer-events-none">❖</span>
+                <span class="font-display text-xs sm:text-sm tracking-[0.22em] uppercase text-gold-100 font-semibold leading-tight pointer-events-none">
+                    Tap To<br>Open
+                </span>
+                <span class="text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-gold-400 mt-1 pointer-events-none">Invitation</span>
+            </button>
+
+            <p class="mt-7 sm:mt-8 text-xs sm:text-sm tracking-[0.22em] uppercase text-gold-200/85 font-medium">
+                Together With Our Families
+            </p>
+        </div>
+    </div>
+
+    <!-- Floating Glass Navigation with Music Button & Mobile Menu -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-ruby-950/95 backdrop-blur-md border-b border-gold-400/25">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2">
+            <a href="#" class="flex items-center gap-2 text-[10px] sm:text-xs tracking-[0.18em] sm:tracking-[0.22em] uppercase text-gold-200 font-medium truncate">
+                <span class="text-gold-400 text-base">❖</span> Our Wedding Celebration
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-6 text-[11px] tracking-[0.25em] uppercase text-ivory-200">
+                <a href="#invitation" class="hover:text-gold-300 transition">Invitation</a>
+                <a href="#events" class="hover:text-gold-300 transition">Events</a>
+                <a href="#gallery" class="hover:text-gold-300 transition">Family &amp; Program</a>
+                <a href="#rsvp" class="px-4 py-2 border border-gold-400/60 text-gold-300 hover:bg-gold-400 hover:text-ruby-950 transition">RSVP</a>
+            </nav>
+
+            <!-- Right Controls: Music Toggle + Mobile Hamburger -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden text-gold-300 border border-gold-400/40 px-2.5 py-1.5 text-[10px] tracking-widest uppercase">
+                    ☰ Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ruby-950 border-t border-gold-400/20 px-6 py-5 space-y-4 text-center text-xs tracking-[0.25em] uppercase text-ivory-200">
+            <a href="#invitation" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold-300">Invitation</a>
+            <a href="#events" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold-300">Events</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold-300">Family &amp; Program</a>
+            <a href="#rsvp" onclick="toggleMobileMenu()" class="block py-2.5 border border-gold-400/60 text-gold-300">RSVP</a>
+        </div>
+    </header>
+
+    <!-- Bottom Scroll Indicator Bar -->
+    <button type="button" id="scrollDownBar" onclick="scrollNextSection()" aria-label="Scroll Down" class="scroll-bounce fixed bottom-4 left-1/2 -translate-x-1/2 z-40 px-5 py-2.5 rounded-full bg-ruby-950/95 border border-gold-400 text-gold-200 text-[11px] sm:text-xs tracking-[0.25em] uppercase font-semibold shadow-lg cursor-pointer hover:bg-gold-400 hover:text-ruby-950 transition whitespace-nowrap">
+        ↓ Scroll Down ↓
+    </button>
+
+    <!-- Royal Arch Hero Section -->
+    <section class="luxury-pattern min-h-screen pt-24 sm:pt-28 pb-14 px-4 sm:px-8 flex items-center justify-center relative overflow-hidden">
+        <div class="hero-container w-full max-w-4xl mx-auto">
+            <div class="arch-frame luxury-sheen border border-gold-400/40 p-2 sm:p-3 bg-ruby-900/30 backdrop-blur-sm shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
+                <div class="arch-frame hero-inner-pad border border-gold-400/25 px-6 py-16 sm:py-24 text-center flex flex-col items-center">
+                    
+                    <!-- Tap Crest for Royal Celebration Burst -->
+                    <button type="button" onclick="triggerCelebrationBurst(window.innerWidth * 0.5, window.innerHeight * 0.35)" title="Tap for Royal Celebration" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-gold-400/50 flex items-center justify-center mb-6 text-gold-300 bg-ruby-950/70 hover:scale-110 hover:border-gold-300 transition cursor-pointer">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <path d="M12 3C12 3 8 8 8 13C8 15.5 9.8 17.5 12 17.5C14.2 17.5 16 15.5 16 13C16 8 12 3 12 3Z"/>
+                            <path d="M8 13C5 12 3 9.5 3 9.5C3 9.5 2.5 14.5 6.5 17C8.2 18 10.2 18 12 17.5"/>
+                            <path d="M16 13C19 12 21 9.5 21 9.5C21 9.5 21.5 14.5 17.5 17C15.8 18 13.8 18 12 17.5"/>
+                            <path d="M7 20H17"/>
+                        </svg>
+                    </button>
+
+                    <p class="text-[11px] sm:text-xs tracking-[0.32em] uppercase text-gold-300 font-medium mb-6">
+                        Together With Our Families
+                    </p>
+
+                    <h1 onclick="triggerCelebrationBurst(window.innerWidth * 0.5, window.innerHeight * 0.42)" class="couple-title font-royal text-4xl sm:text-5xl md:text-6xl font-bold tracking-wide leading-tight mb-6 cursor-pointer select-none">
+                        <span class="gold-shimmer block whitespace-nowrap">VIGNESHWARAN M</span>
+                        <span class="font-serif italic font-normal text-3xl sm:text-5xl text-gold-200 my-2 block">&amp;</span>
+                        <span class="gold-shimmer block whitespace-nowrap">UMABHARATHI V</span>
+                    </h1>
+
+                    <div class="flex items-center gap-4 my-4">
+                        <span class="h-[1px] w-10 sm:w-12 bg-gold-400/50"></span>
+                        <span class="text-gold-400 text-xs">✦</span>
+                        <span class="h-[1px] w-10 sm:w-12 bg-gold-400/50"></span>
+                    </div>
+
+                    <p class="font-serif italic text-base sm:text-xl tracking-[0.08em] text-ivory-200/95 max-w-md leading-relaxed mb-6">
+                        Joyfully invite you to celebrate<br>our marriage &amp; new beginning
+                    </p>
+
+                    <div class="font-display px-5 sm:px-6 py-2 border-y border-gold-400/40 text-gold-200 text-xs sm:text-sm tracking-[0.3em] uppercase mb-9">
+                        11 February 2027
+                    </div>
+
+                    <a href="#invitation" class="px-8 sm:px-9 py-3.5 sm:py-4 bg-gradient-to-r from-gold-300 via-gold-400 to-gold-300 text-ruby-950 font-semibold text-xs tracking-[0.25em] uppercase hover:brightness-110 transition shadow-lg">
+                        View The Invitation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heartfelt Invitation Card -->
+    <section id="invitation" class="section-spacing py-24 px-4 sm:px-6 bg-ivory-50 relative">
+        <div class="max-w-4xl mx-auto text-center lux-reveal">
+            <p class="text-[11px] tracking-[0.35em] uppercase text-gold-600 font-semibold mb-3">A Heartfelt Invitation</p>
+            <h2 class="font-display text-3xl sm:text-5xl text-ruby-900 font-semibold mb-5">With Love &amp; Joy</h2>
+            
+            <div class="flex items-center justify-center gap-3 text-gold-500 mb-12">
+                <span class="h-[1px] w-12 sm:w-16 bg-gold-400/50"></span>
+                <span>❖</span>
+                <span class="h-[1px] w-12 sm:w-16 bg-gold-400/50"></span>
+            </div>
+
+            <div class="luxury-sheen bg-white border border-gold-400/50 p-2 sm:p-3 shadow-[0_20px_50px_rgba(50,10,22,0.06)]">
+                <div class="invitation-box border border-gold-400/30 py-14 px-6 sm:px-16 relative">
+                    <span class="absolute top-4 left-5 text-gold-500 text-lg">❧</span>
+                    <span class="absolute top-4 right-5 text-gold-500 text-lg scale-x-[-1]">❧</span>
+
+                    <p class="text-[10px] tracking-[0.35em] uppercase text-stone-500 mb-4">Together With Our Families</p>
+                    <h3 class="font-royal text-2xl sm:text-5xl text-ruby-900 font-bold tracking-wide mb-6">
+                        VICKY &amp; UMA
+                    </h3>
+
+                    <p class="text-sm sm:text-base text-stone-600 max-w-xl mx-auto leading-relaxed mb-5">
+                        With immense joy, we warmly invite you and your family to join us as we celebrate our
+                        engagement, sacred wedding ceremony, and reception.
+                    </p>
+
+                    <p class="text-stone-500 italic font-serif text-lg sm:text-xl mb-8">
+                        அளவற்ற மகிழ்ச்சியுடன், எங்களின் நிச்சயதார்த்தம், புனித திருமண விழா மற்றும் வரவேற்பு நிகழ்வுகளில் கலந்துகொள்ள உங்களையும் உங்கள் குடும்பத்தினரையும் அன்புடன் அழைக்கிறோம்.
+                    </p>
+
+                    <div class="text-gold-500 text-sm mb-3">✦</div>
+                    <p class="text-[10px] tracking-[0.3em] uppercase text-gold-600 font-semibold">
+                        Your Presence Is Our Greatest Gift
+                    </p>
+
+                    <span class="absolute bottom-4 left-5 text-gold-500 text-lg scale-y-[-1]">❧</span>
+                    <span class="absolute bottom-4 right-5 text-gold-500 text-lg scale-[-1]">❧</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Royal Countdown Section (Live for Engagement, Wedding & Reception) -->
+    <section id="countdown-section" class="section-spacing bg-ruby-950 text-ivory-50 py-24 px-4 sm:px-6 border-y border-gold-400/30">
+        <div class="max-w-4xl mx-auto text-center lux-reveal">
+            <p id="countdownLabel" class="text-[11px] tracking-[0.35em] uppercase text-gold-400 mb-3">Engagement Countdown</p>
+            <h2 id="countdownTitle" class="font-display text-3xl sm:text-5xl text-gold-100 font-semibold mb-3">Counting Down To Forever</h2>
+            <p id="countdownSubtitle" class="text-xs sm:text-sm text-ivory-200/80 mb-8">Sunday, 13 December 2026 · 10:30 AM - 12:00 PM · Sengunthar Thirumana Mandapam</p>
+
+            <!-- Switcher for Engagement / Wedding / Reception -->
+            <div class="flex flex-wrap justify-center gap-2 mb-10">
+                <button type="button" onclick="selectCountdownEvent('engagement')" data-cd-btn="engagement" class="cd-switch-btn px-4 py-2 text-[10px] tracking-[0.2em] uppercase border border-gold-400 bg-gold-400 text-ruby-950 font-semibold transition cursor-pointer">
+                    Engagement (13 Dec · 10:30 AM)
+                </button>
+                <button type="button" onclick="selectCountdownEvent('wedding')" data-cd-btn="wedding" class="cd-switch-btn px-4 py-2 text-[10px] tracking-[0.2em] uppercase border border-gold-400/40 text-gold-200 hover:border-gold-400 transition cursor-pointer">
+                    Wedding (11 Feb · 09:30 AM)
+                </button>
+                <button type="button" onclick="selectCountdownEvent('reception')" data-cd-btn="reception" class="cd-switch-btn px-4 py-2 text-[10px] tracking-[0.2em] uppercase border border-gold-400/40 text-gold-200 hover:border-gold-400 transition cursor-pointer">
+                    Reception (13 Feb · 10:30 AM)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 max-w-2xl mx-auto mb-10">
+                <div class="countdown-card luxury-sheen border border-gold-400/40 bg-ruby-900/40 py-7 px-4">
+                    <div id="days" class="countdown-num font-display text-4xl sm:text-5xl font-semibold text-gold-200 mb-2">0</div>
+                    <div class="text-[10px] tracking-[0.28em] uppercase text-gold-400">Days</div>
+                </div>
+                <div class="countdown-card luxury-sheen border border-gold-400/40 bg-ruby-900/40 py-7 px-4">
+                    <div id="hours" class="countdown-num font-display text-4xl sm:text-5xl font-semibold text-gold-200 mb-2">0</div>
+                    <div class="text-[10px] tracking-[0.28em] uppercase text-gold-400">Hours</div>
+                </div>
+                <div class="countdown-card luxury-sheen border border-gold-400/40 bg-ruby-900/40 py-7 px-4">
+                    <div id="minutes" class="countdown-num font-display text-4xl sm:text-5xl font-semibold text-gold-200 mb-2">0</div>
+                    <div class="text-[10px] tracking-[0.28em] uppercase text-gold-400">Minutes</div>
+                </div>
+                <div class="countdown-card luxury-sheen border border-gold-400/40 bg-ruby-900/40 py-7 px-4">
+                    <div id="seconds" class="countdown-num font-display text-4xl sm:text-5xl font-semibold text-gold-200 mb-2">0</div>
+                    <div class="text-[10px] tracking-[0.28em] uppercase text-gold-400">Seconds</div>
+                </div>
+            </div>
+
+            <p id="countdownFooterNote" class="text-xs tracking-widest uppercase text-gold-300/70">Counting down to the engagement (13 Dec 2026 · 10:30 AM)</p>
+        </div>
+    </section>
+
+    <!-- Interactive Wedding Celebrations Section -->
+    <section id="events" class="section-spacing py-24 px-4 sm:px-6 bg-ivory-100">
+        <div class="max-w-6xl mx-auto lux-reveal">
+            <div class="text-center mb-12">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-gold-600 font-semibold mb-3">
+                    Three Occasions · One Beautiful Celebration
+                </p>
+                <h2 class="font-display text-3xl sm:text-5xl text-ruby-900 font-semibold mb-4">Wedding Celebrations</h2>
+                <p class="text-sm text-stone-600 max-w-lg mx-auto">
+                    Tap any celebration to see its live countdown or click the route button to enter your location and view Google Maps directions to that venue.
+                </p>
+
+                <!-- Interactive Filter Pills -->
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mt-8">
+                    <button type="button" onclick="filterEvents('all', this)" class="event-tab tab-active px-5 py-2.5 text-[10px] tracking-[0.22em] uppercase border border-ruby-900/30 transition cursor-pointer">
+                        All Events
+                    </button>
+                    <button type="button" onclick="filterEvents('engagement', this)" class="event-tab px-5 py-2.5 text-[10px] tracking-[0.22em] uppercase border border-ruby-900/30 text-ruby-900 hover:border-gold-500 transition cursor-pointer">
+                        Engagement
+                    </button>
+                    <button type="button" onclick="filterEvents('wedding', this)" class="event-tab px-5 py-2.5 text-[10px] tracking-[0.22em] uppercase border border-ruby-900/30 text-ruby-900 hover:border-gold-500 transition cursor-pointer">
+                        Wedding Ceremony
+                    </button>
+                    <button type="button" onclick="filterEvents('reception', this)" class="event-tab px-5 py-2.5 text-[10px] tracking-[0.22em] uppercase border border-ruby-900/30 text-ruby-900 hover:border-gold-500 transition cursor-pointer">
+                        Reception
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 Cards Grid -->
+            <div class="events-grid grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Engagement -->
+                <div data-event="engagement" onclick="selectCountdownEvent('engagement', true)" class="event-card event-card-selected bg-white border border-gold-400/40 shadow-sm flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+                    <div>
+                        <div class="bg-ruby-950 text-center py-9 px-6 border-b-2 border-gold-400">
+                            <span class="text-3xl block mb-3">💍</span>
+                            <h3 class="font-display text-2xl sm:text-3xl text-gold-200 font-semibold">Engagement</h3>
+                        </div>
+                        <div class="p-6 sm:p-8 space-y-5">
+                            <div>
+                                <span class="text-[10px] tracking-[0.2em] uppercase text-gold-600 font-bold block mb-1">Venue</span>
+                                <p class="text-sm text-stone-700">Sengunthar Thirumana Mandapam, Vilandhai, Andimadam</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] tracking-[0.2em] uppercase text-gold-600 font-bold block mb-1">Date &amp; Time</span>
+                                <p class="text-sm text-stone-700">Sunday, 13 December 2026 · 10:30 AM - 12:00 PM</p>
+                            </div>
+                            <div class="bg-ivory-50 border border-gold-400/30 px-3.5 py-2.5">
+                                <span class="text-[9px] tracking-[0.22em] uppercase text-gold-600 font-bold block mb-0.5">Time Remaining</span>
+                                <p id="card-cd-engagement" class="text-xs font-semibold text-ruby-900">Calculating...</p>
+                            </div>
+                            <p class="text-sm text-stone-600 leading-relaxed pt-2 border-t border-ivory-200">
+                                A joyful family celebration marking the beginning of a beautiful journey.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 pb-8">
+                        <a href="#" data-event-key="engagement" data-title="Engagement" data-venue="Sengunthar Thirumana Mandapam, Vilandhai, Andimadam, Tamil Nadu" onclick="event.stopPropagation(); openDirections(event, this)" class="block text-center w-full py-3.5 bg-ivory-100 border border-gold-500 text-ruby-950 text-[10px] tracking-[0.25em] uppercase font-semibold hover:bg-ruby-900 hover:text-gold-200 transition">
+                            Engagement Google Map &amp; Route
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Wedding Ceremony -->
+                <div data-event="wedding" onclick="selectCountdownEvent('wedding', true)" class="event-card luxury-sheen bg-white border-2 border-gold-400 shadow-md flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+                    <div>
+                        <div class="bg-ruby-800 text-center py-9 px-6 border-b-2 border-gold-400">
+                            <span class="text-3xl block mb-3">🪔</span>
+                            <h3 class="font-display text-2xl sm:text-3xl text-gold-100 font-semibold">Wedding Ceremony</h3>
+                        </div>
+                        <div class="p-6 sm:p-8 space-y-5">
+                            <div>
+                                <span class="text-[10px] tracking-[0.2em] uppercase text-gold-600 font-bold block mb-1">Venue</span>
+                                <p class="text-sm text-stone-700">Swami Malai Temple, Kumbakonam</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] tracking-[0.2em] uppercase text-gold-600 font-bold block mb-1">Date &amp; Time</span>
+                                <p class="text-sm text-stone-700">Thursday, 11 February 2027 · 09:30 AM - 10:30 AM</p>
+                            </div>
+                            <div class="bg-ivory-50 border border-gold-400/30 px-3.5 py-2.5">
+                                <span class="text-[9px] tracking-[0.22em] uppercase text-gold-600 font-bold block mb-0.5">Time Remaining</span>
+                                <p id="card-cd-wedding" class="text-xs font-semibold text-ruby-900">Calculating...</p>
+                            </div>
+                            <p class="text-sm text-stone-600 leading-relaxed pt-2 border-t border-ivory-200">
+                                Join us to celebrate our sacred wedding day and share in our happiness.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 pb-8">
+                        <a href="#" data-event-key="wedding" data-title="Wedding Ceremony" data-venue="Swami Malai Temple, Swamimalai, Kumbakonam, Tamil Nadu" onclick="event.stopPropagation(); openDirections(event, this)" class="block text-center w-full py-3.5 bg-gold-400 text-ruby-950 text-[10px] tracking-[0.25em] uppercase font-semibold hover:bg-ruby-900 hover:text-gold-200 transition">
+                            Wedding Google Map &amp; Route
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Reception -->
+                <div data-event="reception" onclick="selectCountdownEvent('reception', true)" class="event-card bg-white border border-gold-400/40 shadow-sm flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+                    <div>
+                        <div class="bg-ruby-950 text-center py-9 px-6 border-b-2 border-gold-400">
+                            <span class="text-3xl block mb-3">🎉</span>
+                            <h3 class="font-display text-2xl sm:text-3xl text-gold-200 font-semibold">Reception</h3>
+                        </div>
+                        <div class="p-6 sm:p-8 space-y-5">
+                            <div>
+                                <span class="text-[10px] tracking-[0.2em] uppercase text-gold-600 font-bold block mb-1">Venue</span>
+                                <p class="text-sm text-stone-700">Sowbakya Thirumana Mandapam, Andimadam</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] tracking-[0.2em] uppercase text-gold-600 font-bold block mb-1">Date &amp; Time</span>
+                                <p class="text-sm text-stone-700">Saturday, 13 February 2027 · 10:30 AM - 12:00 PM</p>
+                            </div>
+                            <div class="bg-ivory-50 border border-gold-400/30 px-3.5 py-2.5">
+                                <span class="text-[9px] tracking-[0.22em] uppercase text-gold-600 font-bold block mb-0.5">Time Remaining</span>
+                                <p id="card-cd-reception" class="text-xs font-semibold text-ruby-900">Calculating...</p>
+                            </div>
+                            <p class="text-sm text-stone-600 leading-relaxed pt-2 border-t border-ivory-200">
+                                Come celebrate, share a meal and make wonderful memories with us.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 pb-8">
+                        <a href="#" data-event-key="reception" data-title="Reception" data-venue="Sowbakya Thirumana Mandapam, Andimadam, Tamil Nadu" onclick="event.stopPropagation(); openDirections(event, this)" class="block text-center w-full py-3.5 bg-ivory-100 border border-gold-500 text-ruby-950 text-[10px] tracking-[0.25em] uppercase font-semibold hover:bg-ruby-900 hover:text-gold-200 transition">
+                            Reception Google Map &amp; Route
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Family & Full Celebration Program Section -->
+    <section id="gallery" class="section-spacing bg-ruby-950 text-ivory-50 py-24 px-4 sm:px-6 border-t border-gold-400/30">
+        <div class="max-w-6xl mx-auto space-y-20">
+            
+            <!-- Part 1: Family Welcome (Kudumba Azhaippu) -->
+            <div class="text-center lux-reveal">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-gold-400 mb-3">With Love From Both Families</p>
+                <h2 class="font-display text-3xl sm:text-5xl text-gold-100 font-semibold mb-4">Kudumba Azhaippu</h2>
+                <p class="text-sm text-ivory-200/80 max-w-md mx-auto mb-12">
+                    With joy and warmth, our families cordially welcome you to celebrate with us.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- Groom's Family -->
+                    <div class="luxury-sheen bg-ruby-900/40 border border-gold-400/40 p-8 text-center rounded-lg shadow-lg">
+                        <span class="text-gold-400 text-2xl block mb-2">❖</span>
+                        <h3 class="font-display text-2xl text-gold-200 font-semibold mb-1">Groom's Family</h3>
+                        <p class="text-[10px] tracking-[0.25em] uppercase text-gold-400/80 mb-6">(Mappillai Veettar)</p>
+                        <div class="space-y-4 text-sm text-ivory-100">
+                            <div>
+                                <span class="text-gold-400 text-xs block mb-1 uppercase tracking-widest">Parents</span>
+                                <p class="font-medium">Mr. Murugan &amp; Mrs. Santhi</p>
+                            </div>
+                            <div>
+                                <span class="text-gold-400 text-xs block mb-1 uppercase tracking-widest">Siblings / Family</span>
+                                <p class="font-medium">Mr. MANIKANDAN &amp; Mrs.Bhuvaneshwari</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bride's Family -->
+                    <div class="luxury-sheen bg-ruby-900/40 border border-gold-400/40 p-8 text-center rounded-lg shadow-lg">
+                        <span class="text-gold-400 text-2xl block mb-2">❖</span>
+                        <h3 class="font-display text-2xl text-gold-200 font-semibold mb-1">Bride's Family</h3>
+                        <p class="text-[10px] tracking-[0.25em] uppercase text-gold-400/80 mb-6">(Penn Veettar)</p>
+                        <div class="space-y-4 text-sm text-ivory-100">
+                            <div>
+                                <span class="text-gold-400 text-xs block mb-1 uppercase tracking-widest">Parents</span>
+                                <p class="font-medium">Mr. Vengatajalapathi &amp; Mrs. Vasanthi</p>
+                            </div>
+                            <div>
+                                <span class="text-gold-400 text-xs block mb-1 uppercase tracking-widest">Siblings / Family</span>
+                                <p class="font-medium">Mr. SILAMBARASAN &amp; Mrs. RAJESHWARI,<br>
+                                                    THIRUKUMARAN V,<BR> BAVADHARANI V</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 2: Celebration Program (Engagement, Sacred Muhurtham & Reception) -->
+            <div class="text-center pt-10 border-t border-gold-400/20 lux-reveal">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-gold-400 mb-3">Auspicious Timings &amp; Flow</p>
+                <h2 class="font-display text-3xl sm:text-5xl text-gold-100 font-semibold mb-4">Celebration Program</h2>
+                <p class="text-sm text-ivory-200/80 max-w-xl mx-auto mb-8">
+                    A complete morning schedule across Engagement, Sacred Muhurtham &amp; Rituals, and Reception.
+                </p>
+
+                <!-- Program Filter Tabs -->
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+                    <button type="button" onclick="filterProgram('all', this)" class="prog-tab prog-tab-active px-4 py-2 text-[10px] tracking-[0.2em] uppercase border border-gold-400/50 transition cursor-pointer">
+                        All Programs
+                    </button>
+                    <button type="button" onclick="filterProgram('engagement', this)" class="prog-tab px-4 py-2 text-[10px] tracking-[0.2em] uppercase border border-gold-400/40 text-gold-200 hover:border-gold-400 transition cursor-pointer">
+                        Engagement (13 Dec · 10:30 AM)
+                    </button>
+                    <button type="button" onclick="filterProgram('wedding', this)" class="prog-tab px-4 py-2 text-[10px] tracking-[0.2em] uppercase border border-gold-400/40 text-gold-200 hover:border-gold-400 transition cursor-pointer">
+                        Wedding (11 Feb · 09:30 AM)
+                    </button>
+                    <button type="button" onclick="filterProgram('reception', this)" class="prog-tab px-4 py-2 text-[10px] tracking-[0.2em] uppercase border border-gold-400/40 text-gold-200 hover:border-gold-400 transition cursor-pointer">
+                        Reception (13 Feb · 10:30 AM)
+                    </button>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-10 text-left">
+
+                    <!-- ENGAGEMENT PROGRAM GROUP -->
+                    <div data-prog-group="engagement" class="prog-group space-y-4">
+                        <div class="prog-header-row flex items-center justify-between gap-2 border-b border-gold-400/30 pb-2">
+                            <h3 class="font-display text-base sm:text-2xl text-gold-200 whitespace-nowrap">💍 Engagement Program</h3>
+                            <span class="text-[8.5px] sm:text-[10px] tracking-[0.06em] sm:tracking-[0.2em] uppercase text-gold-400 whitespace-nowrap">13 DEC 2026 · 10:30 AM - 12:00 PM</span>
+                        </div>
+
+                        <div class="prog-card bg-ruby-900/50 border border-gold-400/40 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-lg">
+                            <div class="flex items-center gap-4">
+                                <span class="text-3xl">🌸</span>
+                                <div>
+                                    <h4 class="font-display text-lg sm:text-xl text-gold-200">Family Welcome &amp; Nichayathartham</h4>
+                                    <p class="text-xs text-ivory-200/70 mt-1">Warm gathering of both families and traditional betrothal moment</p>
+                                </div>
+                            </div>
+                            <div class="px-4 py-2 bg-ruby-950 border border-gold-400/50 text-gold-300 text-xs tracking-widest uppercase font-semibold whitespace-nowrap">
+                                10:30 AM - 11:15 AM
+                            </div>
+                        </div>
+
+                        <div class="prog-card bg-ruby-900/50 border border-gold-400/40 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-lg">
+                            <div class="flex items-center gap-4">
+                                <span class="text-3xl">💍</span>
+                                <div>
+                                    <h4 class="font-display text-lg sm:text-xl text-gold-200">Ring Exchange &amp; Family Felicitation</h4>
+                                    <p class="text-xs text-ivory-200/70 mt-1">Exchanging rings, joyful family cheers, and group photos</p>
+                                </div>
+                            </div>
+                            <div class="px-4 py-2 bg-ruby-950 border border-gold-400/50 text-gold-300 text-xs tracking-widest uppercase font-semibold whitespace-nowrap">
+                                11:15 AM - 12:00 PM
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WEDDING CEREMONY PROGRAM GROUP -->
+                    <div data-prog-group="wedding" class="prog-group space-y-4">
+                        <div class="prog-header-row flex items-center justify-between gap-2 border-b border-gold-400/30 pb-2">
+                            <h3 class="font-display text-base sm:text-2xl text-gold-200 whitespace-nowrap">🪔 Sacred Muhurtham &amp; Rituals</h3>
+                            <span class="text-[8.5px] sm:text-[10px] tracking-[0.06em] sm:tracking-[0.2em] uppercase text-gold-400 whitespace-nowrap">11 FEB 2027 · 09:30 AM - 10:30 AM</span>
+                        </div>
+
+                        <div class="prog-card bg-ruby-900/50 border border-gold-400/40 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-lg">
+                            <div class="flex items-center gap-4">
+                                <span class="text-3xl">🪔</span>
+                                <div>
+                                    <h4 class="font-display text-lg sm:text-xl text-gold-200">Gauri Pooja &amp; Kashi Yatra</h4>
+                                    <p class="text-xs text-ivory-200/70 mt-1">Traditional morning wedding rituals</p>
+                                </div>
+                            </div>
+                            <div class="px-4 py-2 bg-ruby-950 border border-gold-400/50 text-gold-300 text-xs tracking-widest uppercase font-semibold whitespace-nowrap">
+                                08:30 AM - 09:30 AM
+                            </div>
+                        </div>
+
+                        <div class="prog-card luxury-sheen bg-ruby-900/50 border-2 border-gold-400 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-lg shadow-lg">
+                            <div class="flex items-center gap-4">
+                                <span class="text-3xl">🔥</span>
+                                <div>
+                                    <h4 class="font-display text-lg sm:text-xl text-gold-100">Sacred Muhurtham &amp; Mangalya Dharanam</h4>
+                                    <p class="text-xs text-ivory-200/80 mt-1">The divine wedding moment as Vicky &amp; Uma begin forever</p>
+                                </div>
+                            </div>
+                            <div class="px-4 py-2 bg-gold-400 text-ruby-950 text-xs tracking-widest uppercase font-bold whitespace-nowrap shadow">
+                                09:30 AM - 10:30 AM
+                            </div>
+                        </div>
+
+                        <div class="prog-card bg-ruby-900/50 border border-gold-400/40 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-lg">
+                            <div class="flex items-center gap-4">
+                                <span class="text-3xl">🍃</span>
+                                <div>
+                                    <h4 class="font-display text-lg sm:text-xl text-gold-200">Traditional Grand Feast (Virundhu)</h4>
+                                    <p class="text-xs text-ivory-200/70 mt-1">Delicious traditional wedding feast</p>
+                                </div>
+                            </div>
+                            <div class="px-4 py-2 bg-ruby-950 border border-gold-400/50 text-gold-300 text-xs tracking-widest uppercase font-semibold whitespace-nowrap">
+                                10:30 AM Onwards
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RECEPTION PROGRAM GROUP -->
+                    <div data-prog-group="reception" class="prog-group space-y-4">
+                        <div class="prog-header-row flex items-center justify-between gap-2 border-b border-gold-400/30 pb-2">
+                            <h3 class="font-display text-base sm:text-2xl text-gold-200 whitespace-nowrap">🎉 Reception Program</h3>
+                            <span class="text-[8.5px] sm:text-[10px] tracking-[0.06em] sm:tracking-[0.2em] uppercase text-gold-400 whitespace-nowrap">13 FEB 2027 · 10:30 AM - 12:00 PM</span>
+                        </div>
+
+                        <div class="prog-card bg-ruby-900/50 border border-gold-400/40 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-lg">
+                            <div class="flex items-center gap-4">
+                                <span class="text-3xl">✨</span>
+                                <div>
+                                    <h4 class="font-display text-lg sm:text-xl text-gold-200">Grand Morning Welcome &amp; Couple Felicitation</h4>
+                                    <p class="text-xs text-ivory-200/70 mt-1">Welcoming guests, warm wishes, and stage celebration</p>
+                                </div>
+                            </div>
+                            <div class="px-4 py-2 bg-ruby-950 border border-gold-400/50 text-gold-300 text-xs tracking-widest uppercase font-semibold whitespace-nowrap">
+                                10:30 AM - 11:15 AM
+                            </div>
+                        </div>
+
+                        <div class="prog-card bg-ruby-900/50 border border-gold-400/40 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-lg">
+                            <div class="flex items-center gap-4">
+                                <span class="text-3xl">🍽️</span>
+                                <div>
+                                    <h4 class="font-display text-lg sm:text-xl text-gold-200">Festive Reception Feast &amp; Memories</h4>
+                                    <p class="text-xs text-ivory-200/70 mt-1">Joyful celebration and family feast</p>
+                                </div>
+                            </div>
+                            <div class="px-4 py-2 bg-ruby-950 border border-gold-400/50 text-gold-300 text-xs tracking-widest uppercase font-semibold whitespace-nowrap">
+                                11:15 AM - 12:00 PM
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section id="rsvp" class="section-spacing py-24 px-4 sm:px-6 bg-ivory-50">
+        <div class="max-w-2xl mx-auto lux-reveal">
+            <div class="text-center mb-12">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-gold-600 font-semibold mb-3">We Would Love To See You</p>
+                <h2 class="font-display text-3xl sm:text-5xl text-ruby-900 font-semibold mb-4">Kindly Respond</h2>
+                <p class="text-sm text-stone-600">Please let us know if you will be joining our celebrations.</p>
+            </div>
+
+            <form id="rsvpForm" class="rsvp-box luxury-sheen bg-white border border-gold-400/50 p-8 sm:p-12 shadow-[0_15px_40px_rgba(50,10,22,0.05)] space-y-6">
+                <div>
+                    <label for="guestName" class="block text-[10px] tracking-[0.25em] uppercase text-ruby-900 font-bold mb-2">Your Name</label>
+                    <input type="text" id="guestName" required placeholder="Enter your name" class="w-full px-4 py-3.5 bg-ivory-50 border border-gold-400/40 text-sm focus:outline-none focus:border-ruby-800">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="guestCount" class="block text-[10px] tracking-[0.25em] uppercase text-ruby-900 font-bold mb-2">Number of Guests</label>
+                        <select id="guestCount" class="w-full px-4 py-3.5 bg-ivory-50 border border-gold-400/40 text-sm focus:outline-none focus:border-ruby-800">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5+">5+</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="attendance" class="block text-[10px] tracking-[0.25em] uppercase text-ruby-900 font-bold mb-2">Will You Attend?</label>
+                        <select id="attendance" class="w-full px-4 py-3.5 bg-ivory-50 border border-gold-400/40 text-sm focus:outline-none focus:border-ruby-800">
+                            <option value="Yes, we will be there">Yes, we will be there</option>
+                            <option value="Regretfully unable to attend">Regretfully unable to attend</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="wishes" class="block text-[10px] tracking-[0.25em] uppercase text-ruby-900 font-bold mb-2">Your Wishes (Optional)</label>
+                    <textarea id="wishes" rows="4" placeholder="Share your wishes for Vicky &amp; Uma..." class="w-full px-4 py-3.5 bg-ivory-50 border border-gold-400/40 text-sm focus:outline-none focus:border-ruby-800"></textarea>
+                </div>
+
+                <button type="submit" id="rsvpSubmitBtn" class="w-full py-4 bg-ruby-900 border border-gold-400 text-gold-200 text-xs tracking-[0.28em] uppercase font-semibold hover:bg-gold-400 hover:text-ruby-950 transition cursor-pointer">
+                    Send To Message
+                </button>
+
+                <div id="rsvpFeedback" class="hidden p-4 bg-ivory-100 border-l-4 border-ruby-800 text-sm text-ruby-950 text-center"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Royal Footer -->
+    <footer class="bg-ruby-900 text-ivory-50 py-16 sm:py-20 px-4 text-center border-t-2 border-gold-400">
+        <div class="text-gold-400 text-2xl mb-4">❖</div>
+        <h2 class="font-display text-2xl sm:text-4xl text-gold-100 mb-4">A day made special by your presence</h2>
+        <p class="text-[10px] tracking-[0.35em] uppercase text-gold-400 mb-3">With Love · From Us &amp; Our Families</p>
+        <p class="font-royal text-xs sm:text-sm tracking-[0.2em] text-ivory-200 mb-6">UMA ♥︎ VICKY</p>
+        <p class="text-[10px] tracking-[0.25em] uppercase text-gold-300/80">Created with Love by Our Brother, Thiru Kumaran</p>
+    </footer>
+
+    <!-- GOOGLE MAPS ROUTE MODAL -->
+    <div id="routeModal" class="hidden fixed inset-0 z-[150] bg-ruby-950 flex flex-col">
+        <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-gold-400/40 bg-ruby-950">
+            <div class="min-w-0">
+                <p class="text-[10px] tracking-[0.25em] uppercase text-gold-400">Google Maps Route</p>
+                <h3 id="routeTitle" class="font-display text-xl sm:text-2xl text-gold-100 truncate"></h3>
+            </div>
+            <button type="button" onclick="closeRouteModal()" class="shrink-0 px-4 py-2 border border-gold-400/60 text-gold-200 text-[10px] tracking-[0.25em] uppercase hover:bg-gold-400 hover:text-ruby-950 transition cursor-pointer">
+                Close
+            </button>
+        </div>
+
+        <div class="px-4 py-3 bg-ruby-900/75 border-b border-gold-400/25 space-y-2.5">
+            <div class="text-xs sm:text-sm text-ivory-100">
+                <span class="text-gold-400 font-semibold">Function Location:</span>
+                <span id="routeDest" class="text-gold-100"></span>
+            </div>
+
+            <form onsubmit="applyCustomOriginRoute(event)" class="flex flex-col sm:flex-row gap-2">
+                <div class="flex-1 flex gap-2">
+                    <input type="text" id="originInput" placeholder="Enter your current location (e.g., Chennai, Trichy, Jayankondam...)" class="flex-1 px-3.5 py-2.5 bg-ruby-950 border border-gold-400/50 text-ivory-50 placeholder-ivory-200/50 text-xs sm:text-sm focus:outline-none focus:border-gold-400">
+                    <button type="button" onclick="detectGpsOrigin()" title="Use Current GPS Location" class="px-3.5 py-2.5 bg-ruby-950 border border-gold-400/60 text-gold-300 text-[10px] tracking-[0.18em] uppercase hover:bg-gold-400 hover:text-ruby-950 transition cursor-pointer whitespace-nowrap">
+                        📍 My GPS
+                    </button>
+                </div>
+                <button type="submit" class="px-5 py-2.5 bg-gold-400 text-ruby-950 text-[10px] tracking-[0.22em] uppercase font-bold hover:brightness-110 transition cursor-pointer whitespace-nowrap">
+                    Show Route
+                </button>
+            </form>
+
+            <p id="routeStatus" class="text-xs text-gold-200"></p>
+        </div>
+
+        <div class="flex-1 w-full bg-stone-900 relative">
+            <iframe id="googleMapFrame" title="Google Maps Route" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="px-4 py-3 border-t border-gold-400/30 bg-ruby-950">
+            <a id="routeGoogleLink" href="#" target="_blank" rel="noopener" class="block text-center w-full py-3.5 bg-gold-400 text-ruby-950 text-[10px] tracking-[0.25em] uppercase font-semibold hover:brightness-110 transition">
+                Open Turn-By-Turn Navigation In Google Maps
+            </a>
+        </div>
+    </div>
+
+    <!-- THANK YOU FULL PAGE (UNTOUCHED AS REQUESTED) -->
+    <div id="thankYouPage" class="hidden fixed inset-0 z-[200] luxury-pattern overflow-y-auto">
+        <div class="min-h-full flex items-center justify-center px-5 py-10 text-center">
+            <div class="max-w-lg w-full border border-gold-400/40 p-3 bg-ruby-900/30">
+                <div class="border border-gold-400/25 px-6 py-10 sm:py-12">
+                    <div class="text-gold-400 text-4xl mb-3">❖</div>
+                    <h2 class="font-display text-3xl sm:text-4xl gold-shimmer tracking-wide mb-1">Thank You</h2>
+                    <p class="font-serif text-lg text-gold-300 mb-4" style="font-family: 'Cormorant Garamond', 'Noto Serif Tamil', 'Latha', serif;">நன்றி</p>
+                    <p id="thankYouName" class="font-serif text-2xl text-gold-100 mb-4"></p>
+                    <p id="thankYouMessage" class="text-sm text-ivory-200/85 leading-relaxed mb-6"></p>
+
+                    <div id="thankYouWishBox" class="hidden mb-6 border border-gold-400/30 bg-ruby-950/50 px-5 py-4">
+                        <p class="text-[10px] tracking-[0.25em] uppercase text-gold-400 mb-2">Your Blessings For Us</p>
+                        <p id="thankYouWish" class="font-serif italic text-lg text-gold-100 leading-snug"></p>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-3 text-gold-400 mb-5">
+                        <span class="h-[1px] w-10 bg-gold-400/50"></span>
+                        <span class="text-xs">✦</span>
+                        <span class="h-[1px] w-10 bg-gold-400/50"></span>
+                    </div>
+
+                    <p class="font-serif text-lg text-gold-100 leading-snug mb-1" style="font-family: 'Cormorant Garamond', 'Noto Serif Tamil', 'Latha', serif;">உங்கள் வருகையும் ஆசீர்வாதமும் எங்களுக்கு மிகப்பெரிய பரிசு.</p>
+                    <p class="text-xs text-ivory-200/70 leading-relaxed mb-1">Your presence and blessings are the greatest gift to us.</p>
+            <p class="font-display text-xs tracking-[0.2em] text-gold-300 mt-5">Forever With Love, VICKY &amp; UMA</p>
+<p class="text-[10px] tracking-[0.25em] uppercase text-gold-400/80 mt-1 mb-8">Blessings From Both Families</p>
+
+                    <button type="button" onclick="closeThankYou()" class="px-10 py-3.5 bg-gradient-to-r from-gold-300 via-gold-400 to-gold-300 text-ruby-950 font-semibold text-xs tracking-[0.25em] uppercase hover:brightness-110 transition cursor-pointer">
+                        Close
+                    </button>
+
+                    <p class="mt-8 text-[10px] tracking-[0.25em] uppercase text-gold-300/80">Created with Love by Our Brother, Thiru Kumaran</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const telegramBotToken = "9261438585:AAGDKkJRn6qXjOQrazgG5IRLmxGuN-7sZrA";
+        const telegramChatId = "7054079993";
+
+        // ------------------------------------------------------------
+        // HIGH-CONTRAST ROYAL CELEBRATION BURST & GOLDEN SPARKS
+        // (Starts ONLY after invitation is opened)
+        // ------------------------------------------------------------
+        let luxuryCanvasRunning = false;
+        let burstParticles = [];
+        let ambientSparks = [];
+
+        function startLuxuryParticles() {
+            const canvas = document.getElementById("luxury-canvas");
+            if (!canvas) return;
+            canvas.style.display = "block";
+            const ctx = canvas.getContext("2d");
+
+            let width = (canvas.width = window.innerWidth);
+            let height = (canvas.height = window.innerHeight);
+
+            if (!luxuryCanvasRunning) {
+                luxuryCanvasRunning = true;
+
+                window.addEventListener("resize", () => {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                });
+
+                const sparkCount = width < 640 ? 22 : 36;
+                ambientSparks = Array.from({ length: sparkCount }, (_, i) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: 2.2 + (i % 3) * 1.1,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: -0.22 - Math.random() * 0.3,
+                    phase: Math.random() * Math.PI * 2,
+                    isRuby: i % 3 === 0
+                }));
+
+                function render() {
+                    ctx.clearRect(0, 0, width, height);
+
+                    for (const s of ambientSparks) {
+                        s.x += s.vx;
+                        s.y += s.vy;
+                        s.phase += 0.025;
+
+                        if (s.y < -15) {
+                            s.y = height + 15;
+                            s.x = Math.random() * width;
+                        }
+                        if (s.x < -15) s.x = width + 15;
+                        if (s.x > width + 15) s.x = -15;
+
+                        const alpha = 0.22 + ((Math.sin(s.phase) + 1) / 2) * 0.45;
+                        ctx.save();
+                        ctx.translate(s.x, s.y);
+                        ctx.rotate(Math.PI / 4);
+                        ctx.fillStyle = s.isRuby
+                            ? `rgba(146, 111, 26, ${alpha})`
+                            : `rgba(212, 175, 55, ${alpha})`;
+                        ctx.fillRect(-s.size, -s.size, s.size * 2, s.size * 2);
+                        ctx.restore();
+                    }
+
+                    for (let i = burstParticles.length - 1; i >= 0; i--) {
+                        const b = burstParticles[i];
+                        b.x += b.vx;
+                        b.y += b.vy;
+                        b.vy += b.gravity;
+                        b.vx *= 0.988;
+                        b.rotation += b.vRot;
+                        b.life -= 0.0085;
+
+                        if (b.life <= 0) {
+                            burstParticles.splice(i, 1);
+                            continue;
+                        }
+
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, b.life);
+                        ctx.translate(b.x, b.y);
+                        ctx.rotate(b.rotation);
+                        ctx.fillStyle = b.color;
+                        ctx.strokeStyle = "rgba(28, 6, 12, 0.25)";
+                        ctx.lineWidth = 0.7;
+
+                        if (b.shape === "diamond") {
+                            ctx.beginPath();
+                            ctx.moveTo(0, -b.size * 1.6);
+                            ctx.lineTo(b.size, 0);
+                            ctx.lineTo(0, b.size * 1.6);
+                            ctx.lineTo(-b.size, 0);
+                            ctx.closePath();
+                            ctx.fill();
+                            ctx.stroke();
+                        } else {
+                            ctx.fillRect(-b.size * 1.3, -b.size * 0.55, b.size * 2.6, b.size * 1.1);
+                            ctx.strokeRect(-b.size * 1.3, -b.size * 0.55, b.size * 2.6, b.size * 1.1);
+                        }
+                        ctx.restore();
+                    }
+
+                    requestAnimationFrame(render);
+                }
+
+                render();
+            }
+        }
+
+        function triggerCelebrationBurst(originX, originY) {
+            startLuxuryParticles();
+            const palette = [
+                "#d4af37",
+                "#926f1a",
+                "#6e1932",
+                "#f3e5c0",
+                "#b89028"
+            ];
+            const total = window.innerWidth < 640 ? 46 : 72;
+
+            for (let i = 0; i < total; i++) {
+                const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.25;
+                const speed = 2.8 + Math.random() * 6.5;
+                burstParticles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2.2,
+                    gravity: 0.11 + Math.random() * 0.06,
+                    size: 3.5 + Math.random() * 3.5,
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.18,
+                    color: palette[i % palette.length],
+                    shape: i % 2 === 0 ? "diamond" : "ribbon",
+                    life: 1.0
+                });
+            }
+        }
+
+        // Smooth Luxury Scroll Reveal Observer
+        function initLuxuryScrollReveal() {
+            const items = document.querySelectorAll(".lux-reveal");
+            if (!("IntersectionObserver" in window)) {
+                items.forEach(el => el.classList.add("is-visible"));
+                return;
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            items.forEach(el => observer.observe(el));
+        }
+
+        // ------------------------------------------------------------
+        // SOUTH INDIAN ROYAL WEDDING BELLS & SHEHNAI-STYLE HARMONY
+        // ------------------------------------------------------------
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyTimer = null;
+        let phraseStep = 0;
+
+        const MANGALA_NOTES = [
+            { freq: 523.25, dur: 0.45, bell: true },
+            { freq: 587.33, dur: 0.45, bell: false },
+            { freq: 659.25, dur: 0.65, bell: false },
+            { freq: 783.99, dur: 0.55, bell: true },
+            { freq: 880.00, dur: 0.70, bell: false },
+            { freq: 783.99, dur: 0.45, bell: false },
+            { freq: 659.25, dur: 0.75, bell: false },
+            { freq: 587.33, dur: 0.50, bell: false },
+            { freq: 659.25, dur: 0.50, bell: true },
+            { freq: 783.99, dur: 0.65, bell: false },
+            { freq: 1046.50, dur: 0.95, bell: true },
+            { freq: 880.00, dur: 0.50, bell: false },
+            { freq: 783.99, dur: 0.55, bell: false },
+            { freq: 659.25, dur: 0.65, bell: false },
+            { freq: 587.33, dur: 0.50, bell: false },
+            { freq: 523.25, dur: 1.15, bell: true }
+        ];
+
+        function updateMusicUI() {
+            const icon = document.getElementById("musicIcon");
+            const label = document.getElementById("musicLabel");
+            if (!icon || !label) return;
+            if (isMusicPlaying) {
+                icon.innerText = "🎵";
+                icon.classList.add("music-playing-dot");
+                label.innerText = "Music On";
+            } else {
+                icon.innerText = "🔇";
+                icon.classList.remove("music-playing-dot");
+                label.innerText = "Music Off";
+            }
+        }
+
+        function playMangalaStep() {
+            if (!isMusicPlaying || !audioCtx) return;
+
+            const note = MANGALA_NOTES[phraseStep % MANGALA_NOTES.length];
+            phraseStep++;
+
+            const now = audioCtx.currentTime;
+
+            const lead = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const leadGain = audioCtx.createGain();
+
+            lead.type = "sawtooth";
+            lead.frequency.setValueAtTime(note.freq, now);
+
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(1650, now);
+            filter.Q.setValueAtTime(2.5, now);
+
+            leadGain.gain.setValueAtTime(0.0001, now);
+            leadGain.gain.linearRampToValueAtTime(0.024, now + 0.06);
+            leadGain.gain.exponentialRampToValueAtTime(0.0001, now + note.dur + 0.25);
+
+            lead.connect(filter);
+            filter.connect(leadGain);
+            leadGain.connect(audioCtx.destination);
+
+            lead.start(now);
+            lead.stop(now + note.dur + 0.3);
+
+            const drone = audioCtx.createOscillator();
+            const droneGain = audioCtx.createGain();
+            drone.type = "sine";
+            drone.frequency.setValueAtTime(261.63, now);
+            droneGain.gain.setValueAtTime(0.015, now);
+            droneGain.gain.exponentialRampToValueAtTime(0.0001, now + note.dur + 0.35);
+            drone.connect(droneGain);
+            droneGain.connect(audioCtx.destination);
+            drone.start(now);
+            drone.stop(now + note.dur + 0.4);
+
+            if (note.bell) {
+                const bell = audioCtx.createOscillator();
+                const bellGain = audioCtx.createGain();
+                bell.type = "sine";
+                bell.frequency.setValueAtTime(note.freq * 2, now);
+                bellGain.gain.setValueAtTime(0.018, now);
+                bellGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+                bell.connect(bellGain);
+                bellGain.connect(audioCtx.destination);
+                bell.start(now);
+                bell.stop(now + 0.95);
+            }
+
+            melodyTimer = setTimeout(playMangalaStep, note.dur * 880);
+        }
+
+        function startWeddingMusic() {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                if (!isMusicPlaying) {
+                    isMusicPlaying = true;
+                    updateMusicUI();
+                    playMangalaStep();
+                }
+            } catch (e) {
+                isMusicPlaying = false;
+                updateMusicUI();
+            }
+        }
+
+        function stopWeddingMusic() {
+            isMusicPlaying = false;
+            if (melodyTimer) {
+                clearTimeout(melodyTimer);
+                melodyTimer = null;
+            }
+            updateMusicUI();
+        }
+
+        function toggleWeddingMusic() {
+            if (isMusicPlaying) {
+                stopWeddingMusic();
+            } else {
+                startWeddingMusic();
+            }
+        }
+
+        // All 3 Function Live Countdown Dates & Morning Timings
+        const EVENT_TIMERS = {
+            engagement: {
+                key: "engagement",
+                label: "Engagement Countdown",
+                title: "Engagement Countdown",
+                subtitle: "Sunday, 13 December 2026 · 10:30 AM - 12:00 PM · Sengunthar Thirumana Mandapam",
+                footerNote: "Counting down to the engagement (13 Dec 2026 · 10:30 AM)",
+                targetISO: "2026-12-13T10:30:00+05:30"
+            },
+            wedding: {
+                key: "wedding",
+                label: "Wedding Ceremony Countdown",
+                title: "Counting Down To Forever",
+                subtitle: "Thursday, 11 February 2027 · 09:30 AM - 10:30 AM · Swamimalai Temple, Kumbakonam",
+                footerNote: "Counting down to the wedding ceremony (11 Feb 2027 · 09:30 AM)",
+                targetISO: "2027-02-11T09:30:00+05:30"
+            },
+            reception: {
+                key: "reception",
+                label: "Reception Countdown",
+                title: "Reception Countdown",
+                subtitle: "Saturday, 13 February 2027 · 10:30 AM - 12:00 PM · Sowbakya Thirumana Mandapam",
+                footerNote: "Counting down to the reception (13 Feb 2027 · 10:30 AM)",
+                targetISO: "2027-02-13T10:30:00+05:30"
+            }
+        };
+
+        let activeCountdownKey = "engagement";
+
+        // Royal Door Opening Animation -> Starts Celebration Burst, Reveals & Music
+        function openInvitation() {
+            const curtain = document.getElementById('opening-curtain');
+            curtain.classList.add('is-open');
+            document.body.classList.remove('overflow-hidden');
+
+            initLuxuryScrollReveal();
+
+            setTimeout(() => {
+                startLuxuryParticles();
+                triggerCelebrationBurst(window.innerWidth * 0.5, window.innerHeight * 0.4);
+            }, 550);
+
+            setTimeout(() => {
+                curtain.style.display = 'none';
+            }, 1600);
+        }
+
+        // Scroll Down Indicator Action & Auto-Hide Near Bottom
+        function scrollNextSection() {
+            window.scrollBy({
+                top: Math.round(window.innerHeight * 0.85),
+                behavior: 'smooth'
+            });
+        }
+
+        window.addEventListener('scroll', function() {
+            const scrollBar = document.getElementById('scrollDownBar');
+            if (!scrollBar) return;
+            const nearBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 140;
+            scrollBar.style.display = nearBottom ? 'none' : 'inline-flex';
+        });
+
+        // Mobile Navigation Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function getDiffParts(targetISO) {
+            if (!targetISO) return null;
+            const targetTime = new Date(targetISO).getTime();
+            if (isNaN(targetTime)) return null;
+            const distance = Math.max(0, targetTime - Date.now());
+            return {
+                days: Math.floor(distance / (1000 * 60 * 60 * 24)),
+                hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+                minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
+                seconds: Math.floor((distance % (1000 * 60)) / 1000)
+            };
+        }
+
+        function selectCountdownEvent(eventKey, scrollToTimer = false) {
+            if (!EVENT_TIMERS[eventKey]) return;
+            activeCountdownKey = eventKey;
+
+            const cfg = EVENT_TIMERS[eventKey];
+            document.getElementById("countdownLabel").innerText = cfg.label;
+            document.getElementById("countdownTitle").innerText = cfg.title;
+            document.getElementById("countdownSubtitle").innerText = cfg.subtitle;
+            document.getElementById("countdownFooterNote").innerText = cfg.footerNote;
+
+            document.querySelectorAll(".cd-switch-btn").forEach(btn => {
+                const isActive = btn.dataset.cdBtn === eventKey;
+                btn.className = isActive
+                    ? "cd-switch-btn px-4 py-2 text-[10px] tracking-[0.2em] uppercase border border-gold-400 bg-gold-400 text-ruby-950 font-semibold transition cursor-pointer"
+                    : "cd-switch-btn px-4 py-2 text-[10px] tracking-[0.2em] uppercase border border-gold-400/40 text-gold-200 hover:border-gold-400 transition cursor-pointer";
+            });
+
+            document.querySelectorAll(".event-card").forEach(card => {
+                card.classList.toggle("event-card-selected", card.dataset.event === eventKey);
+            });
+
+            updateCountdown();
+
+            if (scrollToTimer) {
+                document.getElementById("countdown-section").scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
+
+        function updateCountdown() {
+            const activeCfg = EVENT_TIMERS[activeCountdownKey];
+            const mainParts = getDiffParts(activeCfg.targetISO);
+
+            if (mainParts) {
+                document.getElementById("days").innerText = mainParts.days;
+                document.getElementById("hours").innerText = mainParts.hours;
+                document.getElementById("minutes").innerText = mainParts.minutes;
+                document.getElementById("seconds").innerText = mainParts.seconds;
+            }
+
+            Object.keys(EVENT_TIMERS).forEach(key => {
+                const el = document.getElementById("card-cd-" + key);
+                if (!el) return;
+                const parts = getDiffParts(EVENT_TIMERS[key].targetISO);
+                if (parts) {
+                    el.innerText = `${parts.days} Days · ${parts.hours} Hrs · ${parts.minutes} Min · ${parts.seconds} Sec`;
+                }
+            });
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Event Filter Tabs
+        function filterEvents(category, btn) {
+            document.querySelectorAll('.event-tab').forEach(tab => {
+                tab.classList.remove('tab-active');
+                tab.classList.add('text-ruby-900');
+            });
+            btn.classList.add('tab-active');
+            btn.classList.remove('text-ruby-900');
+
+            document.querySelectorAll('.event-card').forEach(card => {
+                if (category === 'all' || card.dataset.event === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (category !== 'all') {
+                selectCountdownEvent(category, false);
+            }
+        }
+
+        // Program Filter Tabs (Engagement / Wedding / Reception / All)
+        function filterProgram(category, btn) {
+            document.querySelectorAll('.prog-tab').forEach(tab => {
+                tab.classList.remove('prog-tab-active');
+                tab.classList.add('text-gold-200');
+            });
+            btn.classList.add('prog-tab-active');
+            btn.classList.remove('text-gold-200');
+
+            document.querySelectorAll('.prog-group').forEach(group => {
+                if (category === 'all' || group.dataset.progGroup === category) {
+                    group.style.display = 'block';
+                } else {
+                    group.style.display = 'none';
+                }
+            });
+        }
+
+        // ------------------------------------------------------------
+        // GOOGLE MAPS ROUTE VIEW
+        // ------------------------------------------------------------
+        let activeVenueName = "";
+        let activeEventTitle = "";
+
+        function setRouteStatus(msg) {
+            document.getElementById("routeStatus").innerText = msg;
+        }
+
+        function closeRouteModal() {
+            document.getElementById("routeModal").classList.add("hidden");
+            document.getElementById("googleMapFrame").src = "about:blank";
+            document.body.style.overflow = "";
+        }
+
+        document.addEventListener("keydown", function (ev) {
+            if (ev.key === "Escape") closeRouteModal();
+        });
+
+        function renderGoogleMapRoute(originText, destinationText, title) {
+            const cleanOrigin = (originText || "").trim();
+            const cleanDest = (destinationText || "").trim();
+            const frame = document.getElementById("googleMapFrame");
+            const link = document.getElementById("routeGoogleLink");
+
+            if (cleanOrigin) {
+                frame.src = "https://maps.google.com/maps?saddr=" + encodeURIComponent(cleanOrigin) +
+                            "&daddr=" + encodeURIComponent(cleanDest) + "&output=embed";
+                link.href = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(cleanOrigin) +
+                            "&destination=" + encodeURIComponent(cleanDest) + "&travelmode=driving";
+                setRouteStatus("Showing Google Maps route from \"" + cleanOrigin + "\" to " + title + " venue.");
+            } else {
+                frame.src = "https://maps.google.com/maps?q=" + encodeURIComponent(cleanDest) + "&output=embed";
+                link.href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(cleanDest) + "&travelmode=driving";
+                setRouteStatus("Enter your current location above (or tap My GPS) to see the route to " + title + ".");
+            }
+        }
+
+        function applyCustomOriginRoute(e) {
+            e.preventDefault();
+            const originVal = document.getElementById("originInput").value.trim();
+            if (!originVal) {
+                setRouteStatus("Please type your current location or tap 'My GPS'.");
+                return;
+            }
+            renderGoogleMapRoute(originVal, activeVenueName, activeEventTitle);
+        }
+
+        function detectGpsOrigin() {
+            if (!navigator.geolocation) {
+                setRouteStatus("GPS not supported in this browser. Please type your current location.");
+                return;
+            }
+            setRouteStatus("Getting your GPS location... Please tap Allow if asked.");
+            navigator.geolocation.getCurrentPosition(
+                function (pos) {
+                    const coords = pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6);
+                    document.getElementById("originInput").value = coords;
+                    renderGoogleMapRoute(coords, activeVenueName, activeEventTitle);
+                },
+                function () {
+                    setRouteStatus("Could not fetch GPS automatically. Please type your current location in the box above.");
+                },
+                { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+            );
+        }
+
+        function openDirections(e, el) {
+            e.preventDefault();
+
+            const eventKey = el.dataset.eventKey;
+            if (eventKey && EVENT_TIMERS[eventKey]) {
+                selectCountdownEvent(eventKey, false);
+            }
+
+            activeEventTitle = el.dataset.title || "Function Venue";
+            activeVenueName = (el.dataset.venue || "").trim();
+
+            document.getElementById("routeTitle").innerText = activeEventTitle;
+            document.getElementById("routeDest").innerText = activeVenueName;
+            document.getElementById("routeModal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+
+            const existingOrigin = document.getElementById("originInput").value.trim();
+            renderGoogleMapRoute(existingOrigin, activeVenueName, activeEventTitle);
+
+            if (!existingOrigin && navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function (pos) {
+                        if (document.getElementById("originInput").value.trim() === "") {
+                            const coords = pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6);
+                            document.getElementById("originInput").value = coords;
+                            renderGoogleMapRoute(coords, activeVenueName, activeEventTitle);
+                        }
+                    },
+                    function () { },
+                    { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
+                );
+            }
+        }
+
+        // Thank You full page + Celebration Burst (UNTOUCHED)
+        function showThankYou(name, attending, wish) {
+            document.getElementById("thankYouName").innerText = name;
+
+            const coming = attending.indexOf("Yes") === 0;
+            document.getElementById("thankYouMessage").innerText = coming
+                ? "Your message has reached our family. We are delighted that you will be joining us, and we cannot wait to celebrate this beautiful day with you."
+                : "Your response has reached our family. We will miss you on the day, and we treasure your blessings from wherever you are.";
+
+            const wishBox = document.getElementById("thankYouWishBox");
+            if (wish) {
+                document.getElementById("thankYouWish").innerText = "\u201C" + wish + "\u201D";
+                wishBox.classList.remove("hidden");
+            } else {
+                wishBox.classList.add("hidden");
+            }
+
+            document.getElementById("routeModal").classList.add("hidden");
+            document.getElementById("thankYouPage").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            window.scrollTo(0, 0);
+
+            startLuxuryParticles();
+            triggerCelebrationBurst(window.innerWidth * 0.5, window.innerHeight * 0.35);
+            setTimeout(() => {
+                triggerCelebrationBurst(window.innerWidth * 0.3, window.innerHeight * 0.5);
+                triggerCelebrationBurst(window.innerWidth * 0.7, window.innerHeight * 0.5);
+            }, 350);
+        }
+
+        function closeThankYou() {
+            stopWeddingMusic();
+            try {
+                window.open("", "_self");
+                window.close();
+            } catch (e) { /* ignore */ }
+
+            document.body.innerHTML = "";
+            document.body.style.background = "#ffffff";
+            window.location.replace("about:blank");
+        }
+
+        // Silent Background Telegram Bot Delivery
+        document.getElementById("rsvpForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("guestName").value.trim();
+            const guests = document.getElementById("guestCount").value;
+            const attending = document.getElementById("attendance").value;
+            const rawWishes = document.getElementById("wishes").value.trim();
+            const wishes = rawWishes || "Best wishes!";
+            const feedback = document.getElementById("rsvpFeedback");
+            const submitBtn = document.getElementById("rsvpSubmitBtn");
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "SENDING...";
+            feedback.classList.add("hidden");
+
+            const text = `💍 NEW WEDDING MESSAGE\n\nName: ${name}\nGuests: ${guests}\nStatus: ${attending}\nWishes: ${wishes}`;
+            const url = `https://api.telegram.org/bot${telegramBotToken}/sendMessage?chat_id=${telegramChatId}&text=${encodeURIComponent(text)}`;
+
+            try {
+                const response = await fetch(url);
+                const result = await response.json(); 
+
+                if (result.ok) {
+                    this.reset();
+                    showThankYou(name, attending, rawWishes);
+                } else {
+                    feedback.innerText = "Sorry, your message could not be sent. Please try again.";
+                    feedback.classList.remove("hidden");
+                }
+            } catch (error) {
+                feedback.innerText = "Connection problem. Please check your internet and try again.";
+                feedback.classList.remove("hidden");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "SEND TO MESSAGE";
+            }
+        });
+    </script>
+    <script>
+(function () {
+  "use strict";
+  const MUSIC_FILE = ""; // mp3 irundha path podunga, e.g. "music/wedding.mp3"
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- CSS ---------- */
+  const css = `
+  #lxFx{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
+  #lxMusic{position:fixed;left:16px;bottom:16px;z-index:60;width:44px;height:44px;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;background:rgba(28,6,12,.94);border:1px solid #d4af37;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  #lxMusic.show{display:flex}
+  #lxMusic .eq{display:flex;align-items:flex-end;gap:3px;height:16px}
+  #lxMusic .eq i{display:block;width:3px;height:5px;background:#e5ca87;border-radius:2px}
+  #lxMusic.on .eq i{animation:lxEq 1s ease-in-out infinite}
+  #lxMusic.on .eq i:nth-child(2){animation-delay:.18s}
+  #lxMusic.on .eq i:nth-child(3){animation-delay:.36s}
+  #lxMusic.on .eq i:nth-child(4){animation-delay:.54s}
+  @keyframes lxEq{0%,100%{height:4px}50%{height:16px}}
+  #lxMusic:not(.on)::after{content:"";position:absolute;width:26px;height:1.5px;background:#e5ca87;transform:rotate(-45deg)}
+  @media (prefers-reduced-motion:reduce){#lxMusic.on .eq i{animation:none!important}}`;
+  const st = document.createElement("style");
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  /* ---------- DOM ---------- */
+  const canvas = Object.assign(document.createElement("canvas"), { id: "lxFx" });
+  const musicBtn = document.createElement("button");
+  musicBtn.id = "lxMusic";
+  musicBtn.type = "button";
+  musicBtn.setAttribute("aria-label", "Music on or off");
+  musicBtn.innerHTML = '<span class="eq"><i></i><i></i><i></i><i></i></span>';
+  document.body.append(canvas, musicBtn);
+
+  /* ---------- Petal rain ---------- */
+  const FX = (function () {
+    const x = canvas.getContext("2d");
+    let W, H, parts = [], running = false;
+    const ROSE = ["#e9a3b5", "#d4688a", "#c9506e", "#f3e5c0", "#e5ca87"];
+    function size() {
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * d; canvas.height = H * d;
+      x.setTransform(d, 0, 0, d, 0, 0);
+    }
+    function make(top) {
+      const petal = Math.random() < 0.55;
+      const base = 0.35 + Math.random() * 0.75;
+      return {
+        petal, base,
+        x: Math.random() * W,
+        y: top ? -20 : Math.random() * H,
+        r: petal ? 5 + Math.random() * 5 : 0.8 + Math.random() * 1.6,
+        vy: base,
+        vx: (Math.random() - 0.5) * 0.3,
+        sw: Math.random() * 6.28, ss: 0.008 + Math.random() * 0.014,
+        rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.04,
+        tw: Math.random() * 6.28,
+        col: petal ? ROSE[Math.floor(Math.random() * ROSE.length)] : "#d4af37",
+        a: 0.4 + Math.random() * 0.45
+      };
+    }
+    function loop() {
+      if (!running) return;
+      requestAnimationFrame(loop);
+      if (document.hidden) return;
+      x.clearRect(0, 0, W, H);
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        p.sw += p.ss; p.rot += p.vr; p.tw += 0.05;
+        p.x += p.vx + Math.sin(p.sw) * 0.55;
+        p.y += p.vy;
+        if (p.y > H + 24 || p.x < -30 || p.x > W + 30) { parts[i] = make(true); continue; }
+        x.save();
+        x.translate(p.x, p.y);
+        x.fillStyle = p.col;
+        x.beginPath();
+        if (p.petal) {
+          x.rotate(p.rot);
+          x.globalAlpha = p.a;
+          x.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, 6.283);
+        } else {
+          x.globalAlpha = p.a * (0.5 + 0.5 * Math.sin(p.tw));
+          x.arc(0, 0, p.r, 0, 6.283);
+        }
+        x.fill();
+        x.restore();
+      }
+    }
+    return {
+      start() {
+        if (reduce || running) return;
+        size();
+        const n = Math.max(18, Math.min(36, Math.round(W / 36)));
+        parts = Array.from({ length: n }, () => make(false));
+        running = true; loop();
+      },
+      resize: size
+    };
+  })();
+  window.addEventListener("resize", () => FX.resize());
+
+  /* ---------- Royal music ---------- */
+  const Music = (function () {
+    const MUSIC_FILE = "https://raw.githubusercontent.com/thirukumaranvengat03/thirukumaran/main/music.mpeg";
+    let fileEl, fadeT;
+    let enabled = false;
+
+    function fade(el, to, ms, done) {
+      clearInterval(fadeT);
+      const from = el.volume, steps = 24;
+      let k = 0;
+      fadeT = setInterval(() => {
+        k++;
+        el.volume = Math.max(0, Math.min(1, from + (to - from) * (k / steps)));
+        if (k >= steps) {
+          clearInterval(fadeT);
+          if (done) done();
+        }
+      }, ms / steps);
+    }
+
+    return {
+      get on() { return enabled; },
+      async start() {
+        if (enabled || !MUSIC_FILE) return;
+        enabled = true;
+        musicBtn.classList.add("on");
+        if (!fileEl) {
+          fileEl = new Audio(MUSIC_FILE);
+          fileEl.loop = true;
+          fileEl.volume = 0;
+        }
+        try {
+          await fileEl.play();
+          fade(fileEl, 0.7, 2500);
+        } catch (e) {}
+      },
+      stop() {
+        if (!enabled) return;
+        enabled = false;
+        musicBtn.classList.remove("on");
+        if (fileEl) {
+          fade(fileEl, 0, 800, () => fileEl.pause());
+        }
+      },
+      pauseForTab(hidden) {
+        if (!enabled || !fileEl) return;
+        hidden ? fileEl.pause() : fileEl.play().catch(() => {});
+      }
+    };
+  })();
+
+  musicBtn.addEventListener("click", () => (Music.on ? Music.stop() : Music.start()));
+  document.addEventListener("visibilitychange", () => Music.pauseForTab(document.hidden));
+
+  /* ---------- Hook into door open ---------- */
+  function onOpen() {
+    setTimeout(() => FX.start(), 500);
+    setTimeout(() => musicBtn.classList.add("show"), 1200);
+    Music.start();
+  }
+  const original = window.openInvitation;
+  window.openInvitation = function () {
+    if (typeof original === "function") original.apply(this, arguments);
+    onOpen();
+  };
+})();
+</script>
+</body>
+</html>
