@@ -232,20 +232,17 @@
         /* ------------------------------------------------------------ */
         /* RESPONSIVE MEDIA QUERIES FOR ALL SCREEN SIZES                */
         /* ------------------------------------------------------------ */
-        /* Extra Small Phones (<= 380px) */
-        /* Mobile-la Scroll Down Button Kuttiya Maatha */
-@media only screen and (max-width: 600px) {
-    #scrollDownBar {
-        bottom: 10px !important;
-        padding: 4px 10px !important;
-        font-size: 9px !important;
-        line-height: 1 !important;
-        letter-spacing: 0.1em !important;
-        transform: translateX(-50%) scale(0.75) !important;
-        transform-origin: bottom center !important;
-    }
-}
-
+        @media only screen and (max-width: 600px) {
+            #scrollDownBar {
+                bottom: 10px !important;
+                padding: 4px 10px !important;
+                font-size: 9px !important;
+                line-height: 1 !important;
+                letter-spacing: 0.1em !important;
+                transform: translateX(-50%) scale(0.75) !important;
+                transform-origin: bottom center !important;
+            }
+        }
 
         /* Extra Small Phones (<= 380px) */
         @media screen and (max-width: 380px) {
@@ -438,7 +435,7 @@
                 <a href="#rsvp" class="px-4 py-2 border border-gold-400/60 text-gold-300 hover:bg-gold-400 hover:text-ruby-950 transition">RSVP</a>
             </nav>
 
-            <!-- Right Controls: Music Toggle + Mobile Hamburger -->
+            <!-- Right Controls: Mobile Hamburger -->
             <div class="flex items-center gap-2 shrink-0">
                 <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden text-gold-300 border border-gold-400/40 px-2.5 py-1.5 text-[10px] tracking-widest uppercase">
                     ☰ Menu
@@ -556,7 +553,7 @@
         <div class="max-w-4xl mx-auto text-center lux-reveal">
             <p id="countdownLabel" class="text-[11px] tracking-[0.35em] uppercase text-gold-400 mb-3">Engagement Countdown</p>
             <h2 id="countdownTitle" class="font-display text-3xl sm:text-5xl text-gold-100 font-semibold mb-3">Counting Down To Forever</h2>
-            <p id="countdownSubtitle" class="text-xs sm:text-sm text-ivory-200/80 mb-8">Sunday, 13 December 2026 · 10:30 AM - 12:00 PM · Sengunthar Thirumana Mandapam</p>
+            <p id="countdownSubtitle" class="text-xs sm:text-sm text-ivory-200/80 mb-8">10:30 AM - 12:00 PM</p>
 
             <!-- Switcher for Engagement / Wedding / Reception -->
             <div class="flex flex-wrap justify-center gap-2 mb-10">
@@ -567,7 +564,7 @@
                     Wedding (11 Feb · 09:30 AM)
                 </button>
                 <button type="button" onclick="selectCountdownEvent('reception')" data-cd-btn="reception" class="cd-switch-btn px-4 py-2 text-[10px] tracking-[0.2em] uppercase border border-gold-400/40 text-gold-200 hover:border-gold-400 transition cursor-pointer">
-                    Reception (13 Feb · 10:30 AM)
+                    Reception (13 Feb · 6:00 PM)
                 </button>
             </div>
 
@@ -590,7 +587,7 @@
                 </div>
             </div>
 
-            <p id="countdownFooterNote" class="text-xs tracking-widest uppercase text-gold-300/70">Counting down to the engagement (13 Dec 2026 · 10:30 AM)</p>
+            <p id="countdownFooterNote" class="text-xs tracking-widest uppercase text-gold-300/70">13 Dec 2026 · 10:30 AM</p>
         </div>
     </section>
 
@@ -627,11 +624,11 @@
             <div class="events-grid grid grid-cols-1 md:grid-cols-3 gap-8">
                 
                 <!-- Card 1: Engagement -->
-                <div data-event="engagement" onclick="selectCountdownEvent('engagement', true)" class="event-card event-card-selected bg-white border border-gold-400/40 shadow-sm flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+                <div data-event="engagement" onclick="selectCountdownEvent('engagement', true)" class="event-card event-card-selected bg-white border-2 border-gold-400 shadow-md flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
                     <div>
-                        <div class="bg-ruby-950 text-center py-9 px-6 border-b-2 border-gold-400">
+                        <div class="bg-ruby-800 text-center py-9 px-6 border-b-2 border-gold-400">
                             <span class="text-3xl block mb-3">💍</span>
-                            <h3 class="font-display text-2xl sm:text-3xl text-gold-200 font-semibold">Engagement</h3>
+                            <h3 class="font-display text-2xl sm:text-3xl text-gold-100 font-semibold">Engagement</h3>
                         </div>
                         <div class="p-6 sm:p-8 space-y-5">
                             <div>
@@ -652,7 +649,7 @@
                         </div>
                     </div>
                     <div class="px-6 sm:px-8 pb-8">
-                        <a href="#" data-event-key="engagement" data-title="Engagement" data-venue="Sengunthar Thirumana Mandapam, Vilandhai, Andimadam, Tamil Nadu" onclick="event.stopPropagation(); openDirections(event, this)" class="block text-center w-full py-3.5 bg-ivory-100 border border-gold-500 text-ruby-950 text-[10px] tracking-[0.25em] uppercase font-semibold hover:bg-ruby-900 hover:text-gold-200 transition">
+                        <a href="#" data-event-key="engagement" data-title="Engagement" data-venue="Sengunthar Thirumana Mandapam, Vilandhai, Andimadam, Tamil Nadu" onclick="event.stopPropagation(); openDirections(event, this)" class="block text-center w-full py-3.5 bg-gold-400 border border-gold-500 text-ruby-950 text-[10px] tracking-[0.25em] uppercase font-bold shadow hover:bg-ruby-900 hover:text-gold-200 transition">
                             Engagement Google Map &amp; Route
                         </a>
                     </div>
@@ -684,18 +681,18 @@
                         </div>
                     </div>
                     <div class="px-6 sm:px-8 pb-8">
-                        <a href="#" data-event-key="wedding" data-title="Wedding Ceremony" data-venue="Swami Malai Temple, Swamimalai, Kumbakonam, Tamil Nadu" onclick="event.stopPropagation(); openDirections(event, this)" class="block text-center w-full py-3.5 bg-gold-400 text-ruby-950 text-[10px] tracking-[0.25em] uppercase font-semibold hover:bg-ruby-900 hover:text-gold-200 transition">
+                        <a href="#" data-event-key="wedding" data-title="Wedding Ceremony" data-venue="Swami Malai Temple, Swamimalai, Kumbakonam, Tamil Nadu" onclick="event.stopPropagation(); openDirections(event, this)" class="block text-center w-full py-3.5 bg-gold-400 border border-gold-500 text-ruby-950 text-[10px] tracking-[0.25em] uppercase font-bold shadow hover:bg-ruby-900 hover:text-gold-200 transition">
                             Wedding Google Map &amp; Route
                         </a>
                     </div>
                 </div>
 
                 <!-- Card 3: Reception -->
-                <div data-event="reception" onclick="selectCountdownEvent('reception', true)" class="event-card bg-white border border-gold-400/40 shadow-sm flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
+                <div data-event="reception" onclick="selectCountdownEvent('reception', true)" class="event-card bg-white border-2 border-gold-400 shadow-md flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
                     <div>
-                        <div class="bg-ruby-950 text-center py-9 px-6 border-b-2 border-gold-400">
+                        <div class="bg-ruby-800 text-center py-9 px-6 border-b-2 border-gold-400">
                             <span class="text-3xl block mb-3">🎉</span>
-                            <h3 class="font-display text-2xl sm:text-3xl text-gold-200 font-semibold">Reception</h3>
+                            <h3 class="font-display text-2xl sm:text-3xl text-gold-100 font-semibold">Reception</h3>
                         </div>
                         <div class="p-6 sm:p-8 space-y-5">
                             <div>
@@ -704,7 +701,7 @@
                             </div>
                             <div>
                                 <span class="text-[10px] tracking-[0.2em] uppercase text-gold-600 font-bold block mb-1">Date &amp; Time</span>
-                                <p class="text-sm text-stone-700">Saturday, 13 February 2027 · 10:30 AM - 12:00 PM</p>
+                                <p class="text-sm text-stone-700">Saturday, 13 February 2027 · 6:00 PM Onwards</p>
                             </div>
                             <div class="bg-ivory-50 border border-gold-400/30 px-3.5 py-2.5">
                                 <span class="text-[9px] tracking-[0.22em] uppercase text-gold-600 font-bold block mb-0.5">Time Remaining</span>
@@ -716,7 +713,7 @@
                         </div>
                     </div>
                     <div class="px-6 sm:px-8 pb-8">
-                        <a href="#" data-event-key="reception" data-title="Reception" data-venue="Sowbakya Thirumana Mandapam, Andimadam, Tamil Nadu" onclick="event.stopPropagation(); openDirections(event, this)" class="block text-center w-full py-3.5 bg-ivory-100 border border-gold-500 text-ruby-950 text-[10px] tracking-[0.25em] uppercase font-semibold hover:bg-ruby-900 hover:text-gold-200 transition">
+                        <a href="#" data-event-key="reception" data-title="Reception" data-venue="Sowbakya Thirumana Mandapam, Andimadam, Tamil Nadu" onclick="event.stopPropagation(); openDirections(event, this)" class="block text-center w-full py-3.5 bg-gold-400 border border-gold-500 text-ruby-950 text-[10px] tracking-[0.25em] uppercase font-bold shadow hover:bg-ruby-900 hover:text-gold-200 transition">
                             Reception Google Map &amp; Route
                         </a>
                     </div>
@@ -781,7 +778,7 @@
                 <p class="text-[11px] tracking-[0.35em] uppercase text-gold-400 mb-3">Auspicious Timings &amp; Flow</p>
                 <h2 class="font-display text-3xl sm:text-5xl text-gold-100 font-semibold mb-4">Celebration Program</h2>
                 <p class="text-sm text-ivory-200/80 max-w-xl mx-auto mb-8">
-                    A complete morning schedule across Engagement, Sacred Muhurtham &amp; Rituals, and Reception.
+                    A complete celebration schedule across Engagement, Sacred Muhurtham &amp; Rituals, and Reception.
                 </p>
 
                 <!-- Program Filter Tabs -->
@@ -796,7 +793,7 @@
                         Wedding (11 Feb · 09:30 AM)
                     </button>
                     <button type="button" onclick="filterProgram('reception', this)" class="prog-tab px-4 py-2 text-[10px] tracking-[0.2em] uppercase border border-gold-400/40 text-gold-200 hover:border-gold-400 transition cursor-pointer">
-                        Reception (13 Feb · 10:30 AM)
+                        Reception (13 Feb · 6:00 PM)
                     </button>
                 </div>
 
@@ -883,23 +880,23 @@
                         </div>
                     </div>
 
-                    <!-- RECEPTION PROGRAM GROUP -->
+                    <!-- RECEPTION & FESTIVE PROGRAM GROUP -->
                     <div data-prog-group="reception" class="prog-group space-y-4">
                         <div class="prog-header-row flex items-center justify-between gap-2 border-b border-gold-400/30 pb-2">
                             <h3 class="font-display text-base sm:text-2xl text-gold-200 whitespace-nowrap">🎉 Reception Program</h3>
-                            <span class="text-[8.5px] sm:text-[10px] tracking-[0.06em] sm:tracking-[0.2em] uppercase text-gold-400 whitespace-nowrap">13 FEB 2027 · 10:30 AM - 12:00 PM</span>
+                            <span class="text-[8.5px] sm:text-[10px] tracking-[0.06em] sm:tracking-[0.2em] uppercase text-gold-400 whitespace-nowrap">13 FEB 2027 · 6:00 PM ONWARDS</span>
                         </div>
 
                         <div class="prog-card bg-ruby-900/50 border border-gold-400/40 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-lg">
                             <div class="flex items-center gap-4">
                                 <span class="text-3xl">✨</span>
                                 <div>
-                                    <h4 class="font-display text-lg sm:text-xl text-gold-200">Grand Morning Welcome &amp; Couple Felicitation</h4>
+                                    <h4 class="font-display text-lg sm:text-xl text-gold-200">Grand Evening Welcome &amp; Couple Felicitation</h4>
                                     <p class="text-xs text-ivory-200/70 mt-1">Welcoming guests, warm wishes, and stage celebration</p>
                                 </div>
                             </div>
                             <div class="px-4 py-2 bg-ruby-950 border border-gold-400/50 text-gold-300 text-xs tracking-widest uppercase font-semibold whitespace-nowrap">
-                                10:30 AM - 11:15 AM
+                                6:00 PM Onwards
                             </div>
                         </div>
 
@@ -907,12 +904,12 @@
                             <div class="flex items-center gap-4">
                                 <span class="text-3xl">🍽️</span>
                                 <div>
-                                    <h4 class="font-display text-lg sm:text-xl text-gold-200">Festive Reception Feast &amp; Memories</h4>
-                                    <p class="text-xs text-ivory-200/70 mt-1">Joyful celebration and family feast</p>
+                                    <h4 class="font-display text-lg sm:text-xl text-gold-200">Festive Reception &amp; Celebration</h4>
+                                    <p class="text-xs text-ivory-200/70 mt-1">Joyful festive gathering, music, and reception feast</p>
                                 </div>
                             </div>
                             <div class="px-4 py-2 bg-ruby-950 border border-gold-400/50 text-gold-300 text-xs tracking-widest uppercase font-semibold whitespace-nowrap">
-                                11:15 AM - 12:00 PM
+                                7:00 PM
                             </div>
                         </div>
                     </div>
@@ -1026,7 +1023,7 @@
         </div>
     </div>
 
-    <!-- THANK YOU FULL PAGE (UNTOUCHED AS REQUESTED) -->
+    <!-- THANK YOU FULL PAGE -->
     <div id="thankYouPage" class="hidden fixed inset-0 z-[200] luxury-pattern overflow-y-auto">
         <div class="min-h-full flex items-center justify-center px-5 py-10 text-center">
             <div class="max-w-lg w-full border border-gold-400/40 p-3 bg-ruby-900/30">
@@ -1050,8 +1047,8 @@
 
                     <p class="font-serif text-lg text-gold-100 leading-snug mb-1" style="font-family: 'Cormorant Garamond', 'Noto Serif Tamil', 'Latha', serif;">உங்கள் வருகையும் ஆசீர்வாதமும் எங்களுக்கு மிகப்பெரிய பரிசு.</p>
                     <p class="text-xs text-ivory-200/70 leading-relaxed mb-1">Your presence and blessings are the greatest gift to us.</p>
-            <p class="font-display text-xs tracking-[0.2em] text-gold-300 mt-5">Forever With Love, VICKY &amp; UMA</p>
-<p class="text-[10px] tracking-[0.25em] uppercase text-gold-400/80 mt-1 mb-8">Blessings From Both Families</p>
+                    <p class="font-display text-xs tracking-[0.2em] text-gold-300 mt-5">Forever With Love, VICKY &amp; UMA</p>
+                    <p class="text-[10px] tracking-[0.25em] uppercase text-gold-400/80 mt-1 mb-8">Blessings From Both Families</p>
 
                     <button type="button" onclick="closeThankYou()" class="px-10 py-3.5 bg-gradient-to-r from-gold-300 via-gold-400 to-gold-300 text-ruby-950 font-semibold text-xs tracking-[0.25em] uppercase hover:brightness-110 transition cursor-pointer">
                         Close
@@ -1223,173 +1220,37 @@
             items.forEach(el => observer.observe(el));
         }
 
-        // ------------------------------------------------------------
-        // SOUTH INDIAN ROYAL WEDDING BELLS & SHEHNAI-STYLE HARMONY
-        // ------------------------------------------------------------
-        let audioCtx = null;
-        let isMusicPlaying = false;
-        let melodyTimer = null;
-        let phraseStep = 0;
-
-        const MANGALA_NOTES = [
-            { freq: 523.25, dur: 0.45, bell: true },
-            { freq: 587.33, dur: 0.45, bell: false },
-            { freq: 659.25, dur: 0.65, bell: false },
-            { freq: 783.99, dur: 0.55, bell: true },
-            { freq: 880.00, dur: 0.70, bell: false },
-            { freq: 783.99, dur: 0.45, bell: false },
-            { freq: 659.25, dur: 0.75, bell: false },
-            { freq: 587.33, dur: 0.50, bell: false },
-            { freq: 659.25, dur: 0.50, bell: true },
-            { freq: 783.99, dur: 0.65, bell: false },
-            { freq: 1046.50, dur: 0.95, bell: true },
-            { freq: 880.00, dur: 0.50, bell: false },
-            { freq: 783.99, dur: 0.55, bell: false },
-            { freq: 659.25, dur: 0.65, bell: false },
-            { freq: 587.33, dur: 0.50, bell: false },
-            { freq: 523.25, dur: 1.15, bell: true }
-        ];
-
-        function updateMusicUI() {
-            const icon = document.getElementById("musicIcon");
-            const label = document.getElementById("musicLabel");
-            if (!icon || !label) return;
-            if (isMusicPlaying) {
-                icon.innerText = "🎵";
-                icon.classList.add("music-playing-dot");
-                label.innerText = "Music On";
-            } else {
-                icon.innerText = "🔇";
-                icon.classList.remove("music-playing-dot");
-                label.innerText = "Music Off";
-            }
-        }
-
-        function playMangalaStep() {
-            if (!isMusicPlaying || !audioCtx) return;
-
-            const note = MANGALA_NOTES[phraseStep % MANGALA_NOTES.length];
-            phraseStep++;
-
-            const now = audioCtx.currentTime;
-
-            const lead = audioCtx.createOscillator();
-            const filter = audioCtx.createBiquadFilter();
-            const leadGain = audioCtx.createGain();
-
-            lead.type = "sawtooth";
-            lead.frequency.setValueAtTime(note.freq, now);
-
-            filter.type = "lowpass";
-            filter.frequency.setValueAtTime(1650, now);
-            filter.Q.setValueAtTime(2.5, now);
-
-            leadGain.gain.setValueAtTime(0.0001, now);
-            leadGain.gain.linearRampToValueAtTime(0.024, now + 0.06);
-            leadGain.gain.exponentialRampToValueAtTime(0.0001, now + note.dur + 0.25);
-
-            lead.connect(filter);
-            filter.connect(leadGain);
-            leadGain.connect(audioCtx.destination);
-
-            lead.start(now);
-            lead.stop(now + note.dur + 0.3);
-
-            const drone = audioCtx.createOscillator();
-            const droneGain = audioCtx.createGain();
-            drone.type = "sine";
-            drone.frequency.setValueAtTime(261.63, now);
-            droneGain.gain.setValueAtTime(0.015, now);
-            droneGain.gain.exponentialRampToValueAtTime(0.0001, now + note.dur + 0.35);
-            drone.connect(droneGain);
-            droneGain.connect(audioCtx.destination);
-            drone.start(now);
-            drone.stop(now + note.dur + 0.4);
-
-            if (note.bell) {
-                const bell = audioCtx.createOscillator();
-                const bellGain = audioCtx.createGain();
-                bell.type = "sine";
-                bell.frequency.setValueAtTime(note.freq * 2, now);
-                bellGain.gain.setValueAtTime(0.018, now);
-                bellGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
-                bell.connect(bellGain);
-                bellGain.connect(audioCtx.destination);
-                bell.start(now);
-                bell.stop(now + 0.95);
-            }
-
-            melodyTimer = setTimeout(playMangalaStep, note.dur * 880);
-        }
-
-        function startWeddingMusic() {
-            try {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (!audioCtx) {
-                    audioCtx = new AudioContextClass();
-                }
-                if (audioCtx.state === "suspended") {
-                    audioCtx.resume();
-                }
-                if (!isMusicPlaying) {
-                    isMusicPlaying = true;
-                    updateMusicUI();
-                    playMangalaStep();
-                }
-            } catch (e) {
-                isMusicPlaying = false;
-                updateMusicUI();
-            }
-        }
-
-        function stopWeddingMusic() {
-            isMusicPlaying = false;
-            if (melodyTimer) {
-                clearTimeout(melodyTimer);
-                melodyTimer = null;
-            }
-            updateMusicUI();
-        }
-
-        function toggleWeddingMusic() {
-            if (isMusicPlaying) {
-                stopWeddingMusic();
-            } else {
-                startWeddingMusic();
-            }
-        }
-
-        // All 3 Function Live Countdown Dates & Morning Timings
+        // All 3 Function Live Countdown Dates & Timings
         const EVENT_TIMERS = {
             engagement: {
                 key: "engagement",
                 label: "Engagement Countdown",
                 title: "Engagement Countdown",
-                subtitle: "Sunday, 13 December 2026 · 10:30 AM - 12:00 PM · Sengunthar Thirumana Mandapam",
-                footerNote: "Counting down to the engagement (13 Dec 2026 · 10:30 AM)",
+                subtitle: "10:30 AM - 12:00 PM",
+                footerNote: "13 Dec 2026 · 10:30 AM",
                 targetISO: "2026-12-13T10:30:00+05:30"
             },
             wedding: {
                 key: "wedding",
                 label: "Wedding Ceremony Countdown",
                 title: "Counting Down To Forever",
-                subtitle: "Thursday, 11 February 2027 · 09:30 AM - 10:30 AM · Swamimalai Temple, Kumbakonam",
-                footerNote: "Counting down to the wedding ceremony (11 Feb 2027 · 09:30 AM)",
+                subtitle: "09:30 AM - 10:30 AM",
+                footerNote: "11 Feb 2027 · 09:30 AM",
                 targetISO: "2027-02-11T09:30:00+05:30"
             },
             reception: {
                 key: "reception",
                 label: "Reception Countdown",
                 title: "Reception Countdown",
-                subtitle: "Saturday, 13 February 2027 · 10:30 AM - 12:00 PM · Sowbakya Thirumana Mandapam",
-                footerNote: "Counting down to the reception (13 Feb 2027 · 10:30 AM)",
-                targetISO: "2027-02-13T10:30:00+05:30"
+                subtitle: "6:00 PM Onwards · Festive 7:00 PM",
+                footerNote: "13 Feb 2027 · 6:00 PM",
+                targetISO: "2027-02-13T18:00:00+05:30"
             }
         };
 
         let activeCountdownKey = "engagement";
 
-        // Royal Door Opening Animation -> Starts Celebration Burst, Reveals & Music
+        // Royal Door Opening Animation -> Starts Celebration Burst & Reveals
         function openInvitation() {
             const curtain = document.getElementById('opening-curtain');
             curtain.classList.add('is-open');
@@ -1635,7 +1496,7 @@
             }
         }
 
-        // Thank You full page + Celebration Burst (UNTOUCHED)
+        // Thank You full page + Celebration Burst
         function showThankYou(name, attending, wish) {
             document.getElementById("thankYouName").innerText = name;
 
@@ -1666,7 +1527,7 @@
         }
 
         function closeThankYou() {
-            stopWeddingMusic();
+            if (window.RoyalMusic) window.RoyalMusic.stop();
             try {
                 window.open("", "_self");
                 window.close();
@@ -1716,10 +1577,11 @@
             }
         });
     </script>
+
     <script>
 (function () {
   "use strict";
-  const MUSIC_FILE = ""; // mp3 irundha path podunga, e.g. "music/wedding.mp3"
+  const MUSIC_FILE = "https://raw.githubusercontent.com/thirukumaranvengat03/thirukumaran/main/music.mpeg";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- CSS ---------- */
@@ -1819,7 +1681,6 @@
 
   /* ---------- Royal music ---------- */
   const Music = (function () {
-    const MUSIC_FILE = "https://github.com/thirukumaranvengat03/wedding-music/raw/refs/heads/main/music.mpeg";
     let fileEl, fadeT;
     let enabled = false;
 
@@ -1868,6 +1729,7 @@
     };
   })();
 
+  window.RoyalMusic = Music;
   musicBtn.addEventListener("click", () => (Music.on ? Music.stop() : Music.start()));
   document.addEventListener("visibilitychange", () => Music.pauseForTab(document.hidden));
 
@@ -1883,6 +1745,6 @@
     onOpen();
   };
 })();
-</script>
+    </script>
 </body>
 </html>
