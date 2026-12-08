@@ -1683,58 +1683,81 @@
   })();
   window.addEventListener("resize", () => FX.resize());
 
-  /* ---------- Royal music ---------- */
+ /* ---------- Royal music ---------- */
   const Music = (function () {
     let fileEl, fadeT;
     let enabled = false;
 
-    function fade(el, to, ms, done) {
+    function getAudio() {
+      if (!fileEl && MUSIC_FILE) {
+        fileEl = new Audio();
+        fileEl.src = MUSIC_FILE;
+        fileEl.loop = true;
+        fileEl.preload = "auto";
+      }
+      return fileEl;
+    }
+
+    function fadeTo(el, targetVol, ms) {
       clearInterval(fadeT);
-      const from = el.volume, steps = 24;
-      let k = 0;
+      if (!el) return;
+      const startVol = el.volume;
+      const steps = 20;
+      let step = 0;
       fadeT = setInterval(() => {
-        k++;
-        el.volume = Math.max(0, Math.min(1, from + (to - from) * (k / steps)));
-        if (k >= steps) {
-          clearInterval(fadeT);
-          if (done) done();
-        }
-      }, ms / steps);
+        step++;
+        el.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * (step / steps)));
+        if (step >= steps) clearInterval(fadeT);
+      }, Math.max(10, ms / steps));
     }
 
     return {
       get on() { return enabled; },
       async start() {
-        if (enabled || !MUSIC_FILE) return;
+        if (!MUSIC_FILE) return;
+        const el = getAudio();
         enabled = true;
         musicBtn.classList.add("on");
-        if (!fileEl) {
-          fileEl = new Audio(MUSIC_FILE);
-          fileEl.loop = true;
-          fileEl.volume = 0;
-        }
         try {
-          await fileEl.play();
-          fade(fileEl, 0.7, 2500);
+          el.muted = false;
+          el.volume = 0.05;
+          await el.play();
+          fadeTo(el, 0.7, 1200);
         } catch (e) {}
       },
       stop() {
-        if (!enabled) return;
+        clearInterval(fadeT);
         enabled = false;
         musicBtn.classList.remove("on");
         if (fileEl) {
-          fade(fileEl, 0, 800, () => fileEl.pause());
+          fileEl.pause();
+          fileEl.volume = 0;
+        }
+      },
+      async toggle() {
+        if (enabled) {
+          this.stop();
+        } else {
+          await this.start();
         }
       },
       pauseForTab(hidden) {
-        if (!enabled || !fileEl) return;
-        hidden ? fileEl.pause() : fileEl.play().catch(() => {});
+        if (!fileEl) return;
+        if (hidden) {
+          fileEl.pause();
+        } else if (enabled) {
+          fileEl.play().catch(() => {});
+        }
       }
     };
   })();
 
   window.RoyalMusic = Music;
-  musicBtn.addEventListener("click", () => (Music.on ? Music.stop() : Music.start()));
+  musicBtn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    Music.toggle();
+  });
   document.addEventListener("visibilitychange", () => Music.pauseForTab(document.hidden));
 
   /* ---------- Hook into door open ---------- */
