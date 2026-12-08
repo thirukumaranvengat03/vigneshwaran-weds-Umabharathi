@@ -1588,198 +1588,6 @@
   const MUSIC_FILE = "https://raw.githubusercontent.com/thirukumaranvengat03/thirukumaran/main/music.mpeg";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-   /* ---------- CSS ---------- */
-  const css = `
-  #lxFx{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
-  #lxMusic{position:fixed;left:16px;bottom:16px;z-index:300;width:44px;height:44px;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;background:rgba(28,6,12,.94);border:1px solid #d4af37;box-shadow:0 8px 24px rgba(0,0,0,.45);touch-action:manipulation}
-  #lxMusic.show{display:flex}
-  #lxMusic .eq{display:flex;align-items:flex-end;gap:3px;height:16px}
-  #lxMusic .eq i{display:block;width:3px;height:5px;background:#e5ca87;border-radius:2px}
-  #lxMusic.on .eq i{animation:lxEq 1s ease-in-out infinite}
-  #lxMusic.on .eq i:nth-child(2){animation-delay:.18s}
-  #lxMusic.on .eq i:nth-child(3){animation-delay:.36s}
-  #lxMusic.on .eq i:nth-child(4){animation-delay:.54s}
-  @keyframes lxEq{0%,100%{height:4px}50%{height:16px}}
-  #lxMusic:not(.on)::after{content:"";position:absolute;width:26px;height:1.5px;background:#e5ca87;transform:rotate(-45deg)}
-  @media (prefers-reduced-motion:reduce){#lxMusic.on .eq i{animation:none!important}}`;
-  const st = document.createElement("style");
-  st.textContent = css;
-  document.head.appendChild(st);
-
-  /* ---------- DOM ---------- */
-  const canvas = Object.assign(document.createElement("canvas"), { id: "lxFx" });
-  const musicBtn = document.createElement("button");
-  musicBtn.id = "lxMusic";
-  musicBtn.type = "button";
-  musicBtn.setAttribute("aria-label", "Music on or off");
-  musicBtn.innerHTML = '<span class="eq"><i></i><i></i><i></i><i></i></span>';
-  document.body.append(canvas, musicBtn);
-
-  /* ---------- Petal rain ---------- */
-  const FX = (function () {
-    const x = canvas.getContext("2d");
-    let W, H, parts = [], running = false;
-    const ROSE = ["#e9a3b5", "#d4688a", "#c9506e", "#f3e5c0", "#e5ca87"];
-    function size() {
-      const d = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth; H = window.innerHeight;
-      canvas.width = W * d; canvas.height = H * d;
-      x.setTransform(d, 0, 0, d, 0, 0);
-    }
-    function make(top) {
-      const petal = Math.random() < 0.55;
-      const base = 0.35 + Math.random() * 0.75;
-      return {
-        petal, base,
-        x: Math.random() * W,
-        y: top ? -20 : Math.random() * H,
-        r: petal ? 5 + Math.random() * 5 : 0.8 + Math.random() * 1.6,
-        vy: base,
-        vx: (Math.random() - 0.5) * 0.3,
-        sw: Math.random() * 6.28, ss: 0.008 + Math.random() * 0.014,
-        rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.04,
-        tw: Math.random() * 6.28,
-        col: petal ? ROSE[Math.floor(Math.random() * ROSE.length)] : "#d4af37",
-        a: 0.4 + Math.random() * 0.45
-      };
-    }
-    function loop() {
-      if (!running) return;
-      requestAnimationFrame(loop);
-      if (document.hidden) return;
-      x.clearRect(0, 0, W, H);
-      for (let i = 0; i < parts.length; i++) {
-        const p = parts[i];
-        p.sw += p.ss; p.rot += p.vr; p.tw += 0.05;
-        p.x += p.vx + Math.sin(p.sw) * 0.55;
-        p.y += p.vy;
-        if (p.y > H + 24 || p.x < -30 || p.x > W + 30) { parts[i] = make(true); continue; }
-        x.save();
-        x.translate(p.x, p.y);
-        x.fillStyle = p.col;
-        x.beginPath();
-        if (p.petal) {
-          x.rotate(p.rot);
-          x.globalAlpha = p.a;
-          x.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, 6.283);
-        } else {
-          x.globalAlpha = p.a * (0.5 + 0.5 * Math.sin(p.tw));
-          x.arc(0, 0, p.r, 0, 6.283);
-        }
-        x.fill();
-        x.restore();
-      }
-    }
-    return {
-      start() {
-        if (reduce || running) return;
-        size();
-        const n = Math.max(18, Math.min(36, Math.round(W / 36)));
-        parts = Array.from({ length: n }, () => make(false));
-        running = true; loop();
-      },
-      resize: size
-    };
-  })();
-  window.addEventListener("resize", () => FX.resize());
-
-  /* ---------- Royal music ---------- */
-  const Music = (function () {
-    let fileEl, fadeT;
-    let enabled = false;
-
-    function getAudio() {
-      if (!fileEl && MUSIC_FILE) {
-        fileEl = new Audio();
-        fileEl.src = MUSIC_FILE;
-        fileEl.loop = true;
-        fileEl.preload = "auto";
-      }
-      return fileEl;
-    }
-
-    function fadeTo(el, targetVol, ms) {
-      clearInterval(fadeT);
-      if (!el) return;
-      const startVol = el.volume;
-      const steps = 20;
-      let step = 0;
-      fadeT = setInterval(() => {
-        step++;
-        el.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * (step / steps)));
-        if (step >= steps) clearInterval(fadeT);
-      }, Math.max(10, ms / steps));
-    }
-
-    return {
-      get on() { return enabled; },
-      async start() {
-        if (!MUSIC_FILE) return;
-        const el = getAudio();
-        enabled = true;
-        musicBtn.classList.add("on");
-        try {
-          el.muted = false;
-          el.volume = 0.05;
-          await el.play();
-          fadeTo(el, 0.7, 1200);
-        } catch (e) {}
-      },
-      stop() {
-        clearInterval(fadeT);
-        enabled = false;
-        musicBtn.classList.remove("on");
-        if (fileEl) {
-          fileEl.pause();
-          fileEl.volume = 0;
-        }
-      },
-      async toggle() {
-        if (enabled) {
-          this.stop();
-        } else {
-          await this.start();
-        }
-      },
-      pauseForTab(hidden) {
-        if (!fileEl) return;
-        if (hidden) {
-          fileEl.pause();
-        } else if (enabled) {
-          fileEl.play().catch(() => {});
-        }
-      }
-    };
-  })();
-
-  window.RoyalMusic = Music;
-  musicBtn.addEventListener("pointerdown", (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    Music.toggle();
-  });
-  document.addEventListener("visibilitychange", () => Music.pauseForTab(document.hidden));
-
-
-  /* ---------- Hook into door open ---------- */
-  function onOpen() {
-    setTimeout(() => FX.start(), 500);
-    setTimeout(() => musicBtn.classList.add("show"), 1200);
-    Music.start();
-  }
-  const original = window.openInvitation;
-  window.openInvitation = function () {
-    if (typeof original === "function") original.apply(this, arguments);
-    onOpen();
-  };
-})();
-    </script>
-    <script>
-(function () {
-  "use strict";
-  const MUSIC_FILE = ""; // mp3 irundha path podunga, e.g. "music/wedding.mp3"
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   /* ---------- CSS ---------- */
   const css = `
   .gold-shimmer{background-size:220% 100%;animation:lxSweep 7s ease-in-out infinite alternate}
@@ -1808,17 +1616,17 @@
   #seconds.lx-tick{animation:lxTick .45s ease-out}
   @keyframes lxTick{0%{transform:scale(.82);opacity:.4}100%{transform:scale(1);opacity:1}}
   #lxFx{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
-  #lxMusic{position:fixed;left:16px;bottom:16px;z-index:60;width:46px;height:46px;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;background:rgba(28,6,12,.94);border:1px solid #d4af37;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-  #lxMusic.show{display:flex;animation:lxUp .9s ease both}
-  #lxMusic .eq{display:flex;align-items:flex-end;gap:3px;height:18px}
+  #lxMusic{position:fixed;left:16px;bottom:16px;z-index:300;width:44px;height:44px;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;background:rgba(28,6,12,.94);border:1px solid #d4af37;box-shadow:0 8px 24px rgba(0,0,0,.45);touch-action:manipulation}
+  #lxMusic.show{display:flex}
+  #lxMusic .eq{display:flex;align-items:flex-end;gap:3px;height:16px}
   #lxMusic .eq i{display:block;width:3px;height:5px;background:#e5ca87;border-radius:2px}
   #lxMusic.on .eq i{animation:lxEq 1s ease-in-out infinite}
   #lxMusic.on .eq i:nth-child(2){animation-delay:.18s}
   #lxMusic.on .eq i:nth-child(3){animation-delay:.36s}
   #lxMusic.on .eq i:nth-child(4){animation-delay:.54s}
-  @keyframes lxEq{0%,100%{height:4px}50%{height:18px}}
-  #lxMusic:not(.on)::after{content:"";position:absolute;width:28px;height:1.5px;background:#e5ca87;transform:rotate(-45deg)}
-  @media (prefers-reduced-motion:reduce){.gold-shimmer,.wax-seal-btn::after,#lxMandala>div{animation:none!important}.lx-reveal{opacity:1}}`;
+  @keyframes lxEq{0%,100%{height:4px}50%{height:16px}}
+  #lxMusic:not(.on)::after{content:"";position:absolute;width:26px;height:1.5px;background:#e5ca87;transform:rotate(-45deg)}
+  @media (prefers-reduced-motion:reduce){.gold-shimmer,.wax-seal-btn::after,#lxMandala>div,#lxMusic.on .eq i{animation:none!important}.lx-reveal{opacity:1}}`;
   const st = document.createElement("style");
   st.textContent = css;
   document.head.appendChild(st);
@@ -1888,22 +1696,21 @@
       canvas.width = W * d; canvas.height = H * d;
       x.setTransform(d, 0, 0, d, 0, 0);
     }
-    function make(top, fromBurst) {
+    function make(top) {
       const petal = Math.random() < 0.55;
-      const base = 0.35 + Math.random() * 0.8;
+      const base = 0.35 + Math.random() * 0.75;
       return {
         petal, base,
-        x: fromBurst ? W / 2 + (Math.random() - 0.5) * W * 0.5 : Math.random() * W,
-        y: fromBurst ? H * 0.45 : top ? -20 : Math.random() * H,
-        r: petal ? 5 + Math.random() * 6 : 0.8 + Math.random() * 1.7,
-        vy: fromBurst ? -(2 + Math.random() * 3.5) : base,
-        vx: fromBurst ? (Math.random() - 0.5) * 5 : (Math.random() - 0.5) * 0.3,
-        g: fromBurst ? 0.06 : 0,
-        sw: Math.random() * 6.28, ss: 0.008 + Math.random() * 0.015,
+        x: Math.random() * W,
+        y: top ? -20 : Math.random() * H,
+        r: petal ? 5 + Math.random() * 5 : 0.8 + Math.random() * 1.6,
+        vy: base,
+        vx: (Math.random() - 0.5) * 0.3,
+        sw: Math.random() * 6.28, ss: 0.008 + Math.random() * 0.014,
         rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.04,
         tw: Math.random() * 6.28,
         col: petal ? ROSE[Math.floor(Math.random() * ROSE.length)] : "#d4af37",
-        a: 0.4 + Math.random() * 0.5
+        a: 0.4 + Math.random() * 0.45
       };
     }
     function loop() {
@@ -1913,9 +1720,8 @@
       x.clearRect(0, 0, W, H);
       for (let i = 0; i < parts.length; i++) {
         const p = parts[i];
-        if (p.g) { p.vy += p.g; p.vx *= 0.985; if (p.vy >= p.base) { p.vy = p.base; p.g = 0; } }
         p.sw += p.ss; p.rot += p.vr; p.tw += 0.05;
-        p.x += p.vx + Math.sin(p.sw) * 0.6;
+        p.x += p.vx + Math.sin(p.sw) * 0.55;
         p.y += p.vy;
         if (p.y > H + 24 || p.x < -30 || p.x > W + 30) { parts[i] = make(true); continue; }
         x.save();
@@ -1938,9 +1744,8 @@
       start() {
         if (reduce || running) return;
         size();
-        const n = Math.max(22, Math.min(46, Math.round(W / 30)));
+        const n = Math.max(18, Math.min(36, Math.round(W / 36)));
         parts = Array.from({ length: n }, () => make(false));
-        for (let i = 0; i < 44; i++) parts.push(make(false, true));
         running = true; loop();
       },
       resize: size
@@ -1948,139 +1753,80 @@
   })();
   window.addEventListener("resize", () => FX.resize());
 
-  /* ---------- Royal music ---------- */
+  /* ---------- Music (mp3 only, ore button) ---------- */
   const Music = (function () {
-    const ROOT = 146.83, SCALE = [0, 2, 4, 7, 9];
-    let ctx, master, bus, timer, fileEl, fadeT;
-    let enabled = false, built = false, step = 0;
-    const hz = d => {
-      const o = Math.floor(d / 5), i = ((d % 5) + 5) % 5;
-      return ROOT * 2 * Math.pow(2, (SCALE[i] + 12 * o) / 12);
-    };
-    function impulse(sec) {
-      const r = ctx.sampleRate, n = Math.floor(r * sec), b = ctx.createBuffer(2, n, r);
-      for (let c = 0; c < 2; c++) {
-        const d = b.getChannelData(c);
-        for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6);
+    let fileEl, fadeT;
+    let enabled = false;
+
+    function getAudio() {
+      if (!fileEl && MUSIC_FILE) {
+        fileEl = new Audio();
+        fileEl.src = MUSIC_FILE;
+        fileEl.loop = true;
+        fileEl.preload = "auto";
       }
-      return b;
+      return fileEl;
     }
-    function build() {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      master = ctx.createGain(); master.gain.value = 0;
-      const comp = ctx.createDynamicsCompressor();
-      const verb = ctx.createConvolver(); verb.buffer = impulse(3.4);
-      const wet = ctx.createGain(); wet.gain.value = 0.6;
-      const dry = ctx.createGain(); dry.gain.value = 0.7;
-      bus = ctx.createGain();
-      bus.connect(dry); bus.connect(verb); verb.connect(wet);
-      dry.connect(comp); wet.connect(comp); comp.connect(master); master.connect(ctx.destination);
-      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 520; lp.Q.value = 0.7;
-      const dg = ctx.createGain(); dg.gain.value = 0.07;
-      lp.connect(dg); dg.connect(bus);
-      [[ROOT / 2, "sawtooth", -6], [ROOT / 2, "sawtooth", 6], [ROOT * 0.75, "sawtooth", 0], [ROOT, "sine", 0]].forEach(([f, t, c]) => {
-        const o = ctx.createOscillator(); o.type = t; o.frequency.value = f; o.detune.value = c;
-        o.connect(lp); o.start();
-      });
-      const lfo = ctx.createOscillator(), lg = ctx.createGain();
-      lfo.frequency.value = 0.08; lg.gain.value = 180; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
-      built = true;
-    }
-    function pluck(f, t, vel, dur) {
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(vel, t + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      const o1 = ctx.createOscillator(); o1.type = "triangle"; o1.frequency.value = f;
-      const o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = f * 2;
-      const o3 = ctx.createOscillator(); o3.type = "sine"; o3.frequency.value = f * 3.01;
-      const g2 = ctx.createGain(); g2.gain.value = 0.35;
-      const g3 = ctx.createGain(); g3.gain.value = 0.07;
-      o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g); g.connect(bus);
-      [o1, o2, o3].forEach(o => { o.start(t); o.stop(t + dur + 0.1); });
-    }
-    function pad(t) {
-      [-5, -3, -2, 0].forEach((d, i) => {
-        const o = ctx.createOscillator(); o.type = i % 2 ? "triangle" : "sine"; o.frequency.value = hz(d);
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(0.05, t + 2.6);
-        g.gain.linearRampToValueAtTime(0.0001, t + 9);
-        o.connect(g); g.connect(bus); o.start(t); o.stop(t + 9.2);
-      });
-    }
-    const PHRASES = [
-      [0, 1, 2, 4, 3, 2, 1, 0],
-      [2, 3, 4, 5, 4, 3, 2, 1],
-      [4, 3, 2, 1, 0, -1, 0, 2],
-      [0, 2, 1, 2, 4, 3, 5, 4],
-      [5, 4, 3, 4, 2, 1, 2, 0]
-    ];
-    function sequencer() {
-      if (!enabled) return;
-      if (ctx.state !== "running") { timer = setTimeout(sequencer, 1000); return; }
-      const now = ctx.currentTime, beat = 0.64;
-      const ph = PHRASES[Math.floor(Math.random() * PHRASES.length)];
-      let t = now + 0.15;
-      ph.forEach((d, i) => {
-        const last = i === ph.length - 1;
-        if (!last && Math.random() < 0.12) { t += beat; return; }
-        const deg = d + (Math.random() < 0.18 ? 5 : 0);
-        pluck(hz(deg), t, 0.14 + Math.random() * 0.06, last ? 4 : 2.2);
-        t += last ? beat * 2.2 : beat * (i % 4 === 3 ? 1.25 : 1);
-      });
-      if (step++ % 2 === 0) pad(now + 0.1);
-      timer = setTimeout(sequencer, (t - now + 0.8) * 1000);
-    }
-    function fade(el, to, ms, done) {
+
+    function fadeTo(el, targetVol, ms) {
       clearInterval(fadeT);
-      const from = el.volume, steps = 24;
-      let k = 0;
+      if (!el) return;
+      const startVol = el.volume;
+      const steps = 20;
+      let step = 0;
       fadeT = setInterval(() => {
-        k++; el.volume = Math.max(0, Math.min(1, from + (to - from) * (k / steps)));
-        if (k >= steps) { clearInterval(fadeT); done && done(); }
-      }, ms / steps);
+        step++;
+        el.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * (step / steps)));
+        if (step >= steps) clearInterval(fadeT);
+      }, Math.max(10, ms / steps));
     }
+
     return {
       get on() { return enabled; },
       async start() {
-        if (enabled) return;
+        if (!MUSIC_FILE || enabled) return;
+        const el = getAudio();
         enabled = true;
         musicBtn.classList.add("on");
-        if (MUSIC_FILE) {
-          if (!fileEl) { fileEl = new Audio(MUSIC_FILE); fileEl.loop = true; fileEl.volume = 0; }
-          try { await fileEl.play(); fade(fileEl, 0.7, 3000); } catch (e) {}
-          return;
+        try {
+          el.muted = false;
+          el.volume = 0.05;
+          await el.play();
+          fadeTo(el, 0.7, 1200);
+        } catch (e) {
+          enabled = false;
+          musicBtn.classList.remove("on");
         }
-        if (!built) build();
-        try { await ctx.resume(); } catch (e) {}
-        master.gain.cancelScheduledValues(ctx.currentTime);
-        master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
-        master.gain.linearRampToValueAtTime(0.8, ctx.currentTime + 3);
-        clearTimeout(timer); sequencer();
       },
       stop() {
-        if (!enabled) return;
+        clearInterval(fadeT);
         enabled = false;
         musicBtn.classList.remove("on");
-        clearTimeout(timer);
-        if (fileEl) { fade(fileEl, 0, 800, () => fileEl.pause()); return; }
-        if (ctx) {
-          master.gain.cancelScheduledValues(ctx.currentTime);
-          master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
-          master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.8);
-          setTimeout(() => { if (!enabled) ctx.suspend(); }, 900);
+        if (fileEl) {
+          fileEl.pause();
+          fileEl.volume = 0;
         }
       },
+      async toggle() {
+        if (enabled) this.stop();
+        else await this.start();
+      },
       pauseForTab(hidden) {
-        if (!enabled) return;
-        if (fileEl) { hidden ? fileEl.pause() : fileEl.play().catch(() => {}); return; }
-        if (ctx) hidden ? ctx.suspend() : ctx.resume();
+        if (!fileEl) return;
+        if (hidden) fileEl.pause();
+        else if (enabled) fileEl.play().catch(() => {});
       }
     };
   })();
 
-  musicBtn.addEventListener("click", () => (Music.on ? Music.stop() : Music.start()));
+  window.RoyalMusic = Music;
+
+  // Left-side symbol: touch panna song stop, thirumba touch panna play
+  musicBtn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    Music.toggle();
+  });
   document.addEventListener("visibilitychange", () => Music.pauseForTab(document.hidden));
 
   /* ---------- Hook into door open ---------- */
@@ -2098,6 +1844,9 @@
     onOpen();
   };
 })();
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
